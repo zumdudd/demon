@@ -3,399 +3,254 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ПОДМЕНЫШ · подменыш, который слышит дроп · by ШУМ</title>
-<meta name="description" content="Пиксельный подменыш в питомце для Linux. Занял место ДЕМОНА, слышит твою музыку и взрывается на дропе. By ШУМ (shum).">
+<title>ДЕМОН & ПОДМЕНЫШ · by ШУМ</title>
+<meta name="description" content="A pixel changeling lives in a Linux desktop pet. It took ДЕМОН's place, hears your music and explodes on the drop. By ШУМ.">
 <meta property="og:title" content="ДЕМОН & ПОДМЕНЫШ · by ШУМ">
-<meta property="og:description" content="Два пиксельных питомца слышат твою музыку. ДЕМОН танцует. ПОДМЕНЫШ занимает его место и взрывается на дропе.">
+<meta property="og:description" content="A pixel changeling took ДЕМОН's place. It hears your music and explodes on the drop.">
 <meta property="og:image" content="https://zumdudd.github.io/demon/assets/img/card-v3.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0A0406">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Golos+Text:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Golos+Text:wght@400;600&family=JetBrains+Mono:wght@400;700&family=Old+Standard+TT:ital@0;1&display=swap" rel="stylesheet">
 <style>
-/* ДЕМОН & ПОДМЕНЫШ · page v3 «НЕ ОН» (v2 + shorter copy, ~80% Cyrillic, cable arms behind content, PV, download section) · concept + direction: ШУМ (shum) · built with Claude (Anthropic)
-   The changeling took the page. Its palette, its grammar: never tweens (snaps, holds, skips), one wrong letter in every title.
-   ДЕМОН's violet only comes back when it leaves (calm loops, starving, banished). */
+/* ДЕМОН & ПОДМЕНЫШ · page v4 «ЗАХВАТ» (draft) · concept, direction, selection: ШУМ · code: Claude (Anthropic)
+   VOICE: a machine being taken over while you watch. English at boot, Russian once it's in, chant at the bottom.
+   IDEA: an OS session. warning → boot → ДОСМОТР → desktop with one index → windows that won't die → the wall.
+   PICTURE: the changeling itself, plus the field (pixels, white noise, cables, stamps of its body).
+   COLOUR/TYPE: colour dictionary §5.4 only. Unbounded, Golos Text, JetBrains Mono; Old Standard TT for the chant.
+   GRAMMAR: never tweens. 12 fps, steps(), instant hovers, one wrong letter per title. No pills, no rounded cards. */
 :root{
  --void:#0A0406;--bg2:#120709;--card:#170B0F;--stage:#2B1C21;--line:#34171F;--line2:#5A2532;
  --red:#FF2244;--red2:#C81E3F;--blood:#881B22;--wine:#4C0D1C;
- --ink:#F2DCE0;--mut:#D9B3BA;--dim:#8A5A66;--rust:#FF7A3D;--pink:#FF8FB1;--v:#7B4DFF;--v2:#9D7BFF;--g:#8FD9A8;
- --acc:var(--red);--acc-ink:#0A0406;
- --disp:"Unbounded","Golos Text",system-ui,sans-serif;--sans:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
- --cur:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' shape-rendering='crispEdges'%3E%3Cpath fill='%23FF2244' d='M7 0h3v6H7zM7 11h3v6H7zM0 7h6v3H0zM11 7h6v3h-6z'/%3E%3Cpath fill='%23F2DCE0' d='M8 8h1v1H8z'/%3E%3C/svg%3E") 8 8,crosshair}
-html.demon{--void:#0E0B1E;--bg2:#141030;--card:#18133A;--line:#2C2560;--line2:#4A3C8F;--acc:var(--v2);--ink:#ECE8FA;--mut:#ADA7D3;--dim:#6E67A0;--red:#9D7BFF;--red2:#7B4DFF;--blood:#4A3C8F;--wine:#2C2560}
-*{box-sizing:border-box}
-html{scroll-behavior:auto;background:var(--void)}
-body{margin:0;background:var(--void);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;cursor:var(--cur);overflow-x:hidden}
-body.gated{overflow:hidden}
+ --ink:#F2DCE0;--mut:#D9B3BA;--dim:#8A5A66;--pink:#FF8FB1;--v:#7B4DFF;--v2:#9D7BFF;--g:#8FD9A8;
+ --disp:"Unbounded","Golos Text",system-ui,sans-serif;--sans:"Golos Text",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--old:"Old Standard TT",Georgia,serif;
+ --cur:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' shape-rendering='crispEdges'%3E%3Cpath fill='%23FF2244' d='M7 0h3v6H7zM7 11h3v6H7zM0 7h6v3H0zM11 7h6v3h-6z'/%3E%3Cpath fill='%23F2DCE0' d='M8 8h1v1H8z'/%3E%3C/svg%3E") 8 8,crosshair;
+ --notch:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+html.demon{--void:#0E0B1E;--bg2:#141030;--card:#18133A;--line:#2C2560;--line2:#4A3C8F;--ink:#ECE8FA;--mut:#ADA7D3;--dim:#6E67A0;--red:#9D7BFF;--red2:#7B4DFF;--blood:#4A3C8F;--wine:#2C2560}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--void)}
+body{margin:0;background:var(--void);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;cursor:var(--cur);overflow-x:clip}
+body.locked{overflow:hidden}
 a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:3px}a:hover{color:var(--red)}
-button,a{cursor:pointer}
+button{font:inherit;color:inherit;cursor:pointer}
 img.px,canvas.px{image-rendering:pixelated;image-rendering:crisp-edges}
-.wrap{max-width:1240px;margin:0 auto;padding:0 24px;position:relative}
-.mono{font-family:var(--mono)}.mut{color:var(--mut)}
-.rom{font-family:var(--mono);font-size:.5em;color:var(--dim);font-weight:400;letter-spacing:.04em;text-transform:lowercase;vertical-align:middle}
-.w{color:var(--red);font-weight:inherit}
 ::selection{background:var(--red);color:var(--void)}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-/* layers */
-#field,#fx,#arms{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none}
-#field{z-index:0}#arms{z-index:1}#fx{z-index:60}
-main,nav,footer,.ticker{position:relative;z-index:2}
-main.shift{transform:translateX(5px);filter:drop-shadow(-5px 0 rgba(255,34,68,.75)) drop-shadow(4px 0 rgba(120,255,235,.18))}
-main.shift2{transform:translateX(-7px) skewX(-1deg)}
-.grab{animation:grab .24s steps(2) infinite}
-@keyframes grab{0%{transform:translate(0,0)}50%{transform:translate(2px,-2px)}100%{transform:translate(-2px,1px)}}
-/* gateway (shirtz: welcome to … enter ⋙) */
-.gate{position:fixed;inset:0;z-index:80;background:var(--void);display:none;align-items:center;justify-content:center;padding:24px;text-align:center}
-.gate.on{display:flex}
-.gate .g-in{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:760px}
-.gate .g-k{font:700 12px var(--mono);letter-spacing:.3em;color:var(--dim);text-transform:uppercase}
-.gate canvas{width:min(300px,62vw);height:auto;margin:10px 0 4px}
-.gate .g-w{font:500 clamp(12px,1.6vw,15px) var(--disp);letter-spacing:.32em;text-transform:uppercase;color:var(--mut);margin:6px 0 0}
-.gate .g-t{font:900 clamp(44px,10vw,124px)/.9 var(--disp);margin:6px 0 10px;letter-spacing:-.03em;color:var(--ink)}
-.gate .g-l{font:400 13px var(--mono);color:var(--dim);min-height:1.6em;margin:0 0 14px}
-.gate .g-l b{color:var(--red);font-weight:700}
-.gate.cut1{clip-path:polygon(0 0,100% 0,100% 38%,0 38%,0 46%,100% 46%,100% 100%,0 100%);transform:translateX(18px)}
-.gate.cut2{clip-path:polygon(0 0,100% 0,100% 12%,0 12%,0 70%,100% 70%,100% 74%,0 74%);transform:translateX(-30px)}
-/* pills */
-.pill{display:inline-flex;align-items:center;gap:10px;font:500 15px var(--disp);text-transform:lowercase;letter-spacing:.02em;padding:13px 22px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);text-decoration:none}
-.pill:hover{background:var(--ink);color:var(--void)}
-.pill:active{transform:translateY(2px)}
-.pill.hot{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
-.pill.hot:hover{background:var(--ink);border-color:var(--ink)}
-.pill.big{font-size:18px;padding:16px 30px}
-.chip{display:inline-flex;align-items:center;gap:6px;font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line2);color:var(--mut)}
-.badge{display:inline-block;font:600 12px var(--disp);text-transform:lowercase;padding:5px 11px;border-radius:999px;color:#0A0406;background:var(--red)}
-.badge.pink{background:var(--pink)}.badge.rust{background:var(--rust)}.badge.dim{background:var(--mut)}.badge.violet{background:var(--v2)}
-/* nav */
-nav{position:sticky;top:0;z-index:50;background:rgba(10,4,6,.84);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-html.demon nav{background:rgba(14,11,30,.86)}
-nav .wrap{display:flex;align-items:center;gap:22px;height:62px}
-.brand{font:900 17px var(--disp);letter-spacing:.02em;text-decoration:none;color:var(--ink);white-space:nowrap}
-.brand .x{color:var(--red)}
-nav .links{display:flex;gap:20px;margin-left:auto;font:700 11px var(--mono);letter-spacing:.16em;text-transform:uppercase}
-nav .links a{color:var(--mut);text-decoration:none}nav .links a:hover{color:var(--red)}
-.eye{width:34px;height:20px;border-radius:999px;background:#06060C;border:2px solid var(--red);position:relative;flex:none;overflow:hidden}
-.eye i{position:absolute;top:3px;left:13px;width:4px;height:10px;background:var(--red)}
-html.demon .eye{border-color:var(--v2)}html.demon .eye i{background:var(--g);width:8px;height:6px;top:5px}
-@media(max-width:1040px){nav .links{display:none}nav .eye{margin-left:auto}}
-/* hero */
-.hero{padding:56px 0 30px}
-.hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
-@media(max-width:900px){.hero .grid{grid-template-columns:1fr}}
-.kick{font:700 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:0 0 14px}
-.kick s{color:var(--v2);text-decoration-color:var(--red);text-decoration-thickness:3px}
-.hero h1{font:900 clamp(40px,5.3vw,84px)/.95 var(--disp);margin:0;letter-spacing:-.035em;white-space:nowrap}
-@media(max-width:900px){.hero h1{font-size:10.6vw}}
-.hero .romp{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px}
-.hero .lede{font-size:clamp(18px,2vw,22px);color:var(--mut);max-width:36ch;margin:22px 0 28px;line-height:1.5}
-.hero .lede b{color:var(--ink);font-weight:600}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.stage{position:relative;background:var(--stage);border-radius:30px;overflow:hidden;display:flex;align-items:center;justify-content:center}
-html.demon .hero-stage{background:#16122E}
-.hero-stage{aspect-ratio:214/240;width:100%;max-width:520px;justify-self:center;border:2px solid var(--line2)}
-.hero-stage img,.hero-stage canvas{width:100%;height:100%;object-fit:contain}
-.hero-stage canvas{position:absolute;inset:0}
-.st-tag{position:absolute;top:16px;left:16px;z-index:2}
-.st-rec{position:absolute;top:20px;right:20px;z-index:2;font:700 11px var(--mono);letter-spacing:.2em;color:var(--red)}
-.st-rec::before{content:"■ ";animation:blink 1.1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.st-line{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;font:400 12px var(--mono);color:var(--mut);display:flex;justify-content:space-between;gap:10px}
-.st-line b{color:var(--red);font-weight:700}
-.orig{display:flex;gap:16px;align-items:center;margin-top:16px;max-width:520px;justify-self:center;width:100%}
-.orig .stage{width:132px;height:96px;border-radius:20px;flex:none;border:2px solid var(--line)}
-.orig img{width:116px;height:auto}
-.orig p{margin:0;font-size:14px;color:var(--mut)}.orig b{color:var(--ink)}
-.orig .strike{font:900 15px var(--disp);color:var(--v2);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px}
-/* ticker: moves in snaps, never slides */
-.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);overflow:hidden;white-space:nowrap;padding:12px 0}
-.ticker div{display:inline-block;font:700 14px var(--mono);letter-spacing:.18em;color:var(--dim);animation:tick 40s steps(80) infinite}
-.ticker em{font-style:normal;color:var(--red);margin:0 18px}
-@keyframes tick{to{transform:translateX(-50%)}}
-/* sections */
-section{padding:84px 0;position:relative}
-.sh{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:8px}
-.sh .num{font:700 13px var(--mono);color:var(--dim);letter-spacing:.1em}
-h2.t{font:900 clamp(36px,5.6vw,72px)/1 var(--disp);margin:0;letter-spacing:-.03em;text-transform:lowercase}
-.sub{color:var(--mut);margin:12px 0 34px;max-width:60ch}
-/* film */
-.film{background:#06060C;border:2px solid var(--line2);border-radius:30px;overflow:hidden}
-.film video{display:block;width:100%;height:auto;background:#000}
-.film .cap{display:flex;justify-content:space-between;gap:12px;padding:14px 22px;font:400 12px var(--mono);letter-spacing:.06em;color:var(--dim);flex-wrap:wrap;text-transform:uppercase}
-/* genre tiles (shirtz category tiles) */
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
-@media(max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
-.tile{all:unset;box-sizing:border-box;position:relative;cursor:pointer;background:var(--stage);border-radius:24px;aspect-ratio:1/1;overflow:hidden;border:3px solid transparent;display:block}
-.tile img{position:absolute;inset:8% 8% 26% 8%;width:84%;height:66%;object-fit:contain;opacity:.95}
-.tile .badge{position:absolute;top:12px;left:12px;z-index:2}
-.tile .n{position:absolute;top:14px;right:16px;font:700 12px var(--mono);color:var(--dim)}
-.tile .lab{position:absolute;left:14px;right:14px;bottom:12px;z-index:2}
-.tile .lab small{display:block;font:700 11px var(--mono);letter-spacing:.14em;color:var(--mut)}
-.tile .lab b{display:block;font:700 clamp(18px,2.2vw,28px)/1.05 var(--disp);text-transform:lowercase;color:var(--ink);letter-spacing:-.01em}
-.tile:hover{border-color:var(--ink)}
-.tile.on{border-color:var(--red)}
-.tile.on .lab b{color:var(--red)}
-.tile.on::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px);pointer-events:none}
-.genre{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;background:var(--card);border:2px solid var(--line2);border-radius:30px;padding:26px}
-@media(max-width:860px){.genre{grid-template-columns:1fr;padding:18px}}
-.genre>*{min-width:0}
-.genre h3{margin:0;font:900 clamp(26px,3vw,38px)/1.05 var(--disp);letter-spacing:-.02em}
-.genre .who{font:400 12px var(--mono);letter-spacing:.06em;color:var(--dim);margin:8px 0 14px;text-transform:uppercase}
-.genre p{margin:0 0 16px;color:var(--mut)}
-.scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
-.scenes figure{margin:0;background:var(--stage);border-radius:18px;padding:8px;text-align:center}
-.scenes img{width:100%;height:140px;object-fit:contain}.scenes figcaption{font:700 10px var(--mono);letter-spacing:.08em;color:var(--mut);margin-top:4px;text-transform:uppercase}
-.ctrl{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px}
-.meter{flex:1;min-width:150px;height:14px;display:flex;gap:3px}
-.meter i{flex:1;background:var(--line);border-radius:2px}.meter i.on{background:var(--red)}
-.note{font:400 12px var(--mono);color:var(--dim);margin-top:14px}
-/* who */
-.two{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}@media(max-width:860px){.two{grid-template-columns:1fr}}
-.card{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:26px;position:relative;overflow:hidden}
-.card h3{margin:0 0 8px;font:900 28px var(--disp);letter-spacing:-.02em}
-.card.p{border-color:var(--line2)}
-.card.p .bar{margin:-26px -26px 22px;padding:10px 22px;background:#06060C;border-bottom:2px solid var(--line2);font:700 11px var(--mono);letter-spacing:.14em;color:var(--dim);display:flex;justify-content:space-between}
-.card.p .bar b{color:var(--red)}
-.card.d h3{color:var(--v2)}
-.card ol{list-style:none;margin:16px 0 0;padding:0;color:var(--mut)}
-.card ol li{display:grid;grid-template-columns:44px 1fr;gap:6px;padding:12px 0;border-top:1px dashed var(--line2)}
-.card ol li::before{content:attr(data-n);font:700 12px var(--mono);color:var(--red);padding-top:3px}
-.card.d ol li::before{color:var(--v2)}
-.card ol b{color:var(--ink);font-weight:600}
-/* gallery (shirtz carousels) */
-.gg{margin-top:34px}
-.gg-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
-.gg-h h3{margin:0;font:700 clamp(18px,2vw,24px) var(--disp);text-transform:lowercase;letter-spacing:-.01em}
-.gg-h span{font:700 11px var(--mono);letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
-.row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--red) var(--line)}
-.row button{all:unset;cursor:zoom-in;scroll-snap-align:start;flex:0 0 clamp(230px,26vw,300px);display:flex;flex-direction:column;gap:8px}
-.row .st{background:var(--stage);border-radius:24px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border:3px solid transparent}
-.row .st img{max-width:88%;max-height:88%}
-.row button:hover .st,.row button:focus-visible .st{border-color:var(--red)}
-.row .c1{display:flex;justify-content:space-between;gap:8px;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
-.row .c1 i{font-style:normal;color:var(--dim);font-weight:400;text-transform:lowercase;letter-spacing:.04em}
-.row .c2{font-size:13px;color:var(--dim);line-height:1.45}
-.lb{position:fixed;inset:0;background:rgba(10,4,6,.96);display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;z-index:90;padding:24px}
-.lb.on{display:flex}
-.lb .lb-s{position:relative;background:var(--stage);border-radius:30px;padding:18px;border:2px solid var(--line2)}
-.lb .lb-s::after{content:"";position:absolute;inset:0;border-radius:28px;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 2px,transparent 2px 4px);pointer-events:none}
-.lb img{display:block;width:min(88vw,820px);max-height:70vh;object-fit:contain}
-.lb p{color:var(--mut);max-width:70ch;text-align:center;margin:0}
-.lb p b{color:var(--ink);font-family:var(--disp)}
-/* how */
-.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:860px){.how{grid-template-columns:1fr}}
-.how .card{padding-top:20px}
-.how .big{font:900 74px/1 var(--disp);color:transparent;-webkit-text-stroke:2px var(--red);display:block;margin-bottom:10px}
-.how h3{font-size:20px}.how p{color:var(--mut);margin:6px 0 0;font-size:15px}
-/* words */
-.gl{display:grid;grid-template-columns:repeat(2,1fr);column-gap:34px}@media(max-width:760px){.gl{grid-template-columns:1fr}}
-.wd{display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line2)}
-.wd b{font:700 15px var(--disp);white-space:nowrap;min-width:0}
-.wd i{font:400 12px var(--mono);font-style:normal;color:var(--dim);white-space:nowrap}
-.wd .dots{flex:1;border-bottom:2px dotted var(--line2);transform:translateY(-4px);min-width:16px}
-.wd span{color:var(--mut);font-size:15px;text-align:right}
-/* footer (shirtz doodle wall) */
-footer{padding:90px 0 120px;border-top:1px solid var(--line);background-color:var(--void);background-repeat:repeat}
-footer .bye{font:900 clamp(60px,14vw,190px)/.85 var(--disp);letter-spacing:-.05em;margin:0}
-footer .tag{font:400 13px var(--mono);color:var(--dim);margin:18px 0 34px;letter-spacing:.06em}
-footer .tag b{color:var(--red)}
-footer .cols{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;color:var(--mut);font-size:15px}
-footer .cols p{margin:0}
-footer .who{font:900 20px var(--disp);color:var(--ink)}
-/* hunger HUD (the dock's meter) */
-.hud{position:fixed;left:16px;bottom:16px;z-index:70;display:flex;align-items:center;gap:10px;background:rgba(6,6,12,.9);border:2px solid var(--line2);border-radius:999px;padding:7px 8px 7px 14px;font:700 11px var(--mono);letter-spacing:.12em;color:var(--mut)}
-.hud .hl{color:var(--red)}
-.hud .hm{display:flex;gap:2px}.hud .hm i{width:7px;height:12px;background:var(--line)}.hud .hm i.on{background:var(--red)}
-.hud .hs{font-weight:400;color:var(--dim);letter-spacing:.06em;min-width:12ch}
-.hud button{all:unset;cursor:pointer;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--red);border:1px solid var(--line2);font:700 12px var(--mono)}
-.hud button:hover{background:var(--red);color:var(--void)}
-.hud.shake{animation:grab .2s steps(2) 4}
-@media(max-width:560px){.hud .hs{display:none}}
-/* page v3: PV button, demo note, download section */
-.pill.pv{text-transform:uppercase;letter-spacing:.06em}
-.demo{margin:18px 0 0;padding:12px 16px;border-left:3px solid var(--red);background:var(--card);color:var(--mut);font-size:15px;max-width:70ch}
-.demo i{display:block;font:400 12px var(--mono);font-style:normal;color:var(--dim);margin-top:4px;letter-spacing:.04em}
-.get{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}@media(max-width:860px){.get{grid-template-columns:1fr}}
-.get>*{min-width:0}
-pre.code{margin:14px 0 0;padding:16px 18px;background:#06060C;border:2px solid var(--line2);border-radius:18px;font:400 13px/1.75 var(--mono);color:var(--ink);overflow-x:auto;white-space:pre;scrollbar-width:thin;scrollbar-color:var(--red) var(--line)}
-pre.code em{font-style:normal;color:var(--dim)}
-.files{margin:12px 0 0;padding:0;list-style:none}
-.files li{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:10px 0;border-bottom:1px dashed var(--line2);color:var(--mut);font-size:15px}
-.files code{font:700 13px var(--mono);color:var(--ink);min-width:16ch;flex:none}
-.build{display:flex;gap:16px;align-items:center;margin-top:18px}
-.build .stage{width:208px;height:72px;border-radius:20px;flex:none;border:2px solid var(--line)}
-.build .stage img{width:100%;height:100%;object-fit:contain}
-.build p{margin:0;font-size:15px;color:var(--mut)}.build b{font:900 16px var(--disp);color:var(--ink)}
-@media(max-width:480px){.build{flex-direction:column;align-items:flex-start}}
-@media (prefers-reduced-motion:reduce){.ticker div,.st-rec::before{animation:none}}
-/* doors to the other pages: hard edges, visible on phones too (nav links hide below 1040px) */
-.more{border-top:2px solid var(--line2)}.more a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px;padding:30px 0;border-bottom:2px solid var(--line2);text-decoration:none}.more b{font:900 clamp(44px,10vw,130px)/1 var(--disp);letter-spacing:-.04em}.more i{font:400 15px var(--mono);font-style:normal;color:var(--mut)}.more a:hover{background:var(--red);color:var(--void)}.more a:hover i{color:var(--void)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.w{color:var(--red)}.rom{font:400 .78em var(--mono);color:var(--dim);letter-spacing:.02em}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 18px;border:2px solid var(--ink);background:var(--void);font:700 14px var(--mono);letter-spacing:.04em;text-decoration:none;clip-path:var(--notch)}
+.btn:hover,.btn:focus-visible{background:var(--ink);color:var(--void)}
+.btn.hot{background:var(--blood);border-color:var(--blood);color:var(--ink)}.btn.hot:hover{background:var(--red);border-color:var(--red);color:var(--void)}
+.chant{font-family:var(--old)!important;font-style:italic;letter-spacing:.01em;color:var(--red)!important}
+#field,#arms,#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none}
+#field{z-index:0}#arms{z-index:1}#fx{z-index:70}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
-<canvas id="field" aria-hidden="true"></canvas>
-<canvas id="arms" aria-hidden="true"></canvas>
-<canvas id="fx" aria-hidden="true"></canvas>
+<body class="locked">
+<canvas id="field" aria-hidden="true"></canvas><canvas id="arms" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
 
-<div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Вход · enter">
- <div class="g-in">
-  <p class="g-k">ДОСМОТР</p>
-  <canvas id="gateCv" class="px" width="214" height="240"></canvas>
-  <p class="g-w">добро пожаловать · welcome to</p>
-  <p class="g-t" aria-label="ПОДМЕНЫШ">ПОДМЕНЫ<b class="w" aria-hidden="true">Щ</b></p>
-  <p class="g-l" id="gateLog">&gt; сканирую гостя_</p>
-  <button class="pill hot big" id="enter">войти <span aria-hidden="true">⋙</span> enter</button>
+<!-- 0 · warning: before anything moves -->
+<style>
+.scr{position:fixed;inset:0;z-index:90;background:var(--void);display:none;align-items:center;justify-content:center;padding:20px;overflow:auto}
+.scr.on{display:flex}
+.warn{width:min(640px,100%);border:2px solid var(--red);background:var(--card);clip-path:var(--notch)}
+.warn .wt{display:flex;justify-content:space-between;gap:12px;padding:8px 14px;background:var(--red);color:var(--void);font:700 12px var(--mono);letter-spacing:.12em}
+.warn .wb{padding:22px clamp(16px,4vw,30px) 26px}
+.warn h1{font:900 clamp(26px,5vw,40px)/1.05 var(--disp);margin:0 0 4px;letter-spacing:-.02em}
+.warn .sub{font:400 13px var(--mono);color:var(--dim);margin:0 0 18px}
+.warn ul{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px}
+.warn li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.warn li div>b{display:block;color:var(--ink)}.warn li span b{color:var(--ink)}.warn li span{color:var(--mut);font-size:15px}
+.warn li i{font:700 13px var(--mono);color:var(--red);font-style:normal;padding-top:2px}
+.warn .acts{display:flex;flex-wrap:wrap;gap:10px}
+.warn .fine{font:400 12px var(--mono);color:var(--dim);margin:16px 0 0}
+</style>
+<div class="scr" id="warn" role="dialog" aria-modal="true" aria-labelledby="wh">
+ <div class="warn">
+  <div class="wt"><span>▚▚ ВНИМАНИЕ · notice.service</span><span>0x0A0406</span></div>
+  <div class="wb">
+   <h1 id="wh">Before it gets in</h1>
+   <p class="sub">ПРЕДУПРЕЖДЕНИЕ · this page is a takeover, on purpose</p>
+   <ul>
+    <li><i>[!!]</i><div><b>Flashing lights and fast glitches</b><span>If you have photosensitive epilepsy or flicker hurts you, pick <b>no flashes</b>. It keeps the page, drops the flicker.</span></div></li>
+    <li><i>[+]</i><div><b>Blood, body horror, occult-looking text</b><span>Pixel blood, a body that comes apart, chants. All made up, none of it is real scripture.</span></div></li>
+    <li><i>[♪]</i><div><b>Sound only when you press play</b><span>Nothing plays on its own.</span></div></li>
+    <li><i>[esc]</i><div><b>Esc closes every window</b><span>Even the ones that come back.</span></div></li>
+   </ul>
+   <div class="acts">
+    <button class="btn hot" id="wGo">enter</button>
+    <button class="btn" id="wCalm">enter · no flashes</button>
+    <a class="btn" href="https://github.com/zumdudd/demon">leave · just the code</a>
+   </div>
+   <p class="fine">ДЕМОН &amp; ПОДМЕНЫШ by ШУМ · fiction · you can switch modes at the bottom of the page</p>
+  </div>
  </div>
 </div>
 
-<nav><div class="wrap"><a class="brand" href="#top" id="sig" aria-label="ДЕМОН & ПОДМЕНЫШ">ПОДМЕНЫ<span class="w">Щ</span></a>
-<div class="links"><a href="#film">PV</a><a href="#genres">Корми</a><a href="#who">Не он</a><a href="#gallery">Галерея</a><a href="#how">Как</a><a href="#words">Слова</a><a href="#get">Скачать</a><a href="plenki/">Плёнки</a><a href="sledy/">Следы</a><a href="https://github.com/zumdudd/demon">GitHub</a></div>
-<span class="eye" id="eye" aria-hidden="true"><i></i></span></div></nav>
+<!-- 1 · boot: Arch-style log, ~4 s, can't be skipped -->
+<style>
+#boot{align-items:flex-start;justify-content:flex-start;padding:clamp(14px,3vw,34px)}
+#boot pre{margin:0;font:400 clamp(11px,1.35vw,14px)/1.5 var(--mono);color:var(--mut);white-space:pre-wrap;word-break:break-word}
+#boot .ok{color:var(--ink)}#boot .ok b{color:#8FD9A8;font-weight:700}#boot .no b{color:var(--red)}#boot .no{color:var(--ink)}
+#boot .tk b{color:var(--void);background:var(--red);font-weight:700}#boot .tk{color:var(--red)}
+#boot .cur{display:inline-block;width:.6em;height:1.1em;background:var(--ink);vertical-align:-.2em;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+</style>
+<div class="scr" id="boot" aria-live="off"><pre id="bootLog" aria-label="boot log"></pre></div>
 
+<!-- 1b · takeover: the screen fills with its language -->
+<canvas class="scr" id="take" aria-hidden="true" style="padding:0"></canvas>
+
+<!-- 2 · ДОСМОТР (kept from v3) -->
+<style>
+#gate{flex-direction:column;text-align:center;gap:4px}
+#gate .k{font:700 12px var(--mono);letter-spacing:.3em;color:var(--dim)}
+#gate canvas{width:min(300px,60vw);height:auto;margin:8px 0}
+#gate .wl{font:500 clamp(13px,1.8vw,17px) var(--disp);letter-spacing:.3em;color:var(--mut);margin:6px 0 4px}
+#gate .t{font:900 clamp(42px,10vw,124px)/.9 var(--disp);margin:6px 0 10px;letter-spacing:-.03em}
+#gate .l{font:400 13px var(--mono);color:var(--dim);min-height:1.6em;margin:0 0 14px}#gate .l b{color:var(--red)}
+#gate.cut1{transform:translateX(8px);filter:drop-shadow(-6px 0 #FF2244)}#gate.cut2{clip-path:inset(30% 0 22% 0)}
+</style>
+<div class="scr" id="gate" role="dialog" aria-modal="true" aria-label="ДОСМОТР · enter">
+ <span class="k">ДОСМОТР</span>
+ <canvas id="gateCv" class="px" width="214" height="240"></canvas>
+ <p class="wl">добро пожаловать</p>
+ <p class="l" id="gateLog">&gt; scanning guest_</p>
+ <button class="btn hot" id="enter">войти ⋙ enter</button>
+</div>
+
+<!-- 3 · desktop: top bar (the acronym bar: it says what you point at) -->
+<style>
+.bar{position:sticky;top:0;z-index:50;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;padding:10px max(3vw,14px);background:var(--void);border-bottom:2px solid var(--line2)}
+.brand{font:900 18px var(--disp);text-decoration:none;white-space:nowrap}
+.mn{display:flex;flex-wrap:wrap;gap:4px 18px;font:700 12px var(--mono);letter-spacing:.06em}
+.mn button,.mn a{border:0;background:none;padding:6px 0;color:var(--mut);text-decoration:none;font:inherit}
+.mn button:hover,.mn a:hover,.mn :focus-visible{color:var(--red)}
+@media(max-width:760px){.bar{grid-template-columns:1fr auto}.mn{grid-column:1/-1;order:3}}
+</style>
+<div id="desk" hidden>
+<header class="bar">
+ <a class="brand" href="#top" id="sig">ШУМ</a>
+ <nav class="mn" aria-label="menu"><button data-w="readme" data-t="mAbout"></button><button data-w="film" data-t="mPV"></button><button data-w="words" data-t="mWords"></button><button data-w="get" data-t="mGet"></button></nav>
+ <span class="eye" id="eye" aria-hidden="true"><i></i></span>
+</header>
+
+<!-- index (year0001 list + acronym IMG/TXT) with the stage on the side -->
+<style>
+main{position:relative;z-index:2}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 432px;gap:clamp(18px,3vw,40px);padding:clamp(22px,4vw,48px) max(3vw,14px) 0;max-width:1440px;margin:0 auto}
+.lede{font:600 clamp(19px,2.3vw,26px)/1.3 var(--sans);margin:0 0 10px;max-width:34ch}
+.kick{font:700 12px var(--mono);letter-spacing:.14em;color:var(--dim);margin:0 0 12px}
+.tg{display:flex;gap:6px;margin:24px 0 0;font:700 12px var(--mono);letter-spacing:.08em}
+.tg button{min-height:40px;padding:6px 14px;border:1px solid var(--line2);background:var(--void);color:var(--mut)}
+.tg button[aria-pressed=true]{background:var(--ink);color:var(--void);border-color:var(--ink)}
+#ix .rows{display:none;margin-top:14px}#ix.idx .rows{display:block}#ix.idx .grid{display:none}
+.rows{border-top:1px solid var(--line2);background:rgba(10,4,6,.85)}
+.row{display:grid;grid-template-columns:86px minmax(0,1.2fr) minmax(0,1fr) 70px 86px;gap:12px;align-items:baseline;width:100%;text-align:left;padding:5px 8px;border:0;border-bottom:1px solid var(--line);background:none;font:400 12.5px var(--mono);color:var(--mut)}
+.row .n,.row .ty{color:var(--dim)}.row .nm{font:600 14px var(--sans);color:var(--ink)}.row .mt{text-align:right;white-space:nowrap}
+.row:hover,.row:focus-visible{background:var(--wine);color:var(--ink)}.row:hover .nm,.row:focus-visible .nm{color:var(--red)}
+@media(max-width:700px){.row{grid-template-columns:70px minmax(0,1fr) 70px}.row .rm,.row .ty{display:none}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:26px}
+.cell{border:0;padding:0;background:none;text-align:left;font:400 11px var(--mono);color:var(--mut)}
+.cell .im{aspect-ratio:1;transition:none;background:var(--stage);display:grid;place-items:center;overflow:hidden;margin-bottom:4px}
+.cell .im img{width:100%;height:100%;object-fit:contain}.cell .im .tx{font:900 22px var(--disp);color:var(--dim)}
+.cell:hover .im,.cell:focus-visible .im{outline:2px solid var(--red)}
+.side{position:sticky;top:76px;align-self:start}
+.stage{position:relative;background:var(--stage);width:432px;height:480px;clip-path:var(--notch)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}.stage img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);image-rendering:pixelated}.stage.pv canvas{visibility:hidden}
+.stage .tag{position:absolute;left:12px;top:10px;z-index:2;font:700 11px var(--mono);letter-spacing:.14em;color:var(--red)}
+.stage .ln{position:absolute;left:12px;right:12px;bottom:10px;z-index:2;font:400 12px var(--mono);color:var(--mut);display:flex;justify-content:space-between}
+.side p{font:400 13px var(--mono);color:var(--dim);margin:10px 0 0}
+.cage{position:relative;margin-top:22px;width:432px;height:176px;background:var(--stage);clip-path:var(--notch)}
+.cage canvas{position:absolute;inset:0;width:100%;height:100%}
+.cage::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 22px,#0A0406 22px 26px);pointer-events:none}
+.cage .cl{position:absolute;left:12px;top:8px;z-index:2;font:700 11px var(--mono);letter-spacing:.14em;color:#ADA7D3}
+.cage.call{outline:1px solid #2C2560;outline-offset:-1px}
+#whisper{position:fixed;z-index:85;border:0;background:none;padding:6px;font:400 11px/1.3 var(--mono);color:#2C2560;text-align:left;letter-spacing:.04em}
+#whisper.beat,#whisper:hover,#whisper:focus-visible{color:#7B4DFF}
+#eat{position:fixed;inset:0;width:100vw;height:100vh;z-index:58;pointer-events:none}
+.cell.gone .im{background:#06060C}.cell.gone img{visibility:hidden}
+.secret{display:none!important;position:absolute;right:12px;bottom:12px;z-index:3;background:#18133A;border-color:#9D7BFF;color:#ECE8FA}.secret:hover{background:#9D7BFF;color:#0E0B1E}
+.looks{position:fixed;left:50%;top:0;z-index:75;transform:translateX(-50%);pointer-events:none;text-align:center}
+.looks canvas{display:block;margin:0 auto;image-rendering:pixelated;transform:scaleY(-1)}
+.looks p{display:inline-block;margin:8px 0 0;padding:8px 14px;background:#06060C;border:2px solid var(--red);font:italic 20px var(--old);color:var(--ink)}
+@media(max-width:900px){.cage{display:none}.stage{width:216px;height:240px}.top{grid-template-columns:1fr}.side{position:relative;top:0;max-width:170px;order:-1}.side p{display:none}.grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}}
+</style>
 <main id="top">
-<header class="hero"><div class="wrap grid">
- <div>
-  <p class="kick"><s>ДЕМОН</s> → НЕ ОН</p>
-  <h1 aria-label="ПОДМЕНЫШ">ПОДМЕНЫ<span class="w" aria-hidden="true">Щ</span></h1>
-  <div class="romp"><span class="chip">podmenysh</span><span class="chip">changeling</span><span class="chip">by ШУМ</span></div>
-  <p class="lede">Пиксельный подменыш живёт в питомце на рабочем столе Linux. Он занял место <b>ДЕМОНА</b>, слышит твою музыку и <b>взрывается на дропе</b>.</p>
-  <div class="btns"><a class="pill hot pv" href="#film">▶ PV</a><a class="pill" href="#genres">♪ покорми</a><a class="pill" href="#get">скачать</a></div>
- </div>
- <div>
-  <div class="stage hero-stage" id="heroStage">
-   <img class="px" id="heroImg" src="assets/gifs/hero-podmenysh.gif" alt="ПОДМЕНЫШ: чёрный пиксельный подменыш с красным контуром и длинными рогами, щёлкает в бит" width="214" height="240">
-   <canvas class="px" id="heroCv" width="214" height="240" hidden aria-hidden="true"></canvas>
-   <span class="badge st-tag" id="heroTag">не он</span><span class="st-rec">REC</span>
-   <div class="st-line"><span id="heroFx">&gt; резидент · ⇢ SLMAEVE</span><span><b id="heroState">СМОТРИТ</b></span></div>
+ <section class="top">
+  <div>
+   <p class="kick"><s>ДЕМОН</s> → <span data-t="notHim"></span></p>
+   <p class="lede" data-t="lede"></p>
+   <div class="tg" role="group" aria-label="view"><button id="vGif" aria-pressed="true" data-t="vGif"></button><button id="vIdx" aria-pressed="false" data-t="vIdx"></button></div>
+   <div id="ix"><div class="grid" id="grid"></div>
+   <div class="rows" id="rows" role="list"></div></div>
   </div>
-  <div class="orig"><div class="stage"><img class="px" src="assets/gifs/hero-demon.gif" alt="ДЕМОН: фиолетовый пиксельный зверь, которого он заменил" width="278" height="159"></div>
-   <p><span class="strike">ДЕМОН</span> <span class="rom">demon</span><br>Фиолетовый. Его заменили. Ему достаются только тихие песни.</p></div>
- </div>
-</div></header>
-
-<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
-
-<section id="film"><div class="wrap">
- <div class="sh"><span class="num">[01]</span><h2 class="t" style="text-transform:uppercase" aria-label="PV">P<span class="w" aria-hidden="true">В</span> <span class="rom">promo video</span></h2></div>
- <p class="sub">87 секунд, одна песня, восемь жанров. Кадры настоящие: рисует код питомцев, ведёт музыка. Со звуком.</p>
- <div class="film"><video controls playsinline preload="metadata" poster="assets/video/poster-v2.jpg">
-  <source src="assets/video/showcase-v2.webm" type="video/webm"><source src="assets/video/showcase-v2.mp4" type="video/mp4"></video>
-  <div class="cap"><span>1920×1080 · 25 fps · титры: English</span><a href="assets/video/showcase-v2.mp4" download>скачать mp4</a></div></div>
- <p class="demo">Трек здесь демо. Питомцы сделаны под живую музыку: включи свою.<i>the track is a demo · the pets are made for live music</i></p>
-</div></section>
-
-<section id="genres"><div class="wrap">
- <div class="sh"><span class="num">[02]</span><h2 class="t" aria-label="покорми">покорм<span class="w" aria-hidden="true">ы</span></h2></div>
- <p class="sub">У песни восемь частей, и каждая будит своё. Выбери, зациклится, страница слышит тоже. Жёсткое кормит. Тихое гонит подменыша, и ДЕМОН возвращается.</p>
- <div class="tiles" id="tabs" role="tablist" aria-label="Части песни"></div>
- <div class="genre" id="genre" role="tabpanel">
-  <div><h3 id="g-t"></h3><div class="who" id="g-who"></div><p id="g-p"></p>
-   <div class="ctrl"><button class="pill hot" id="g-play">▶ петля</button><div class="meter" id="g-m" aria-hidden="true"></div></div>
-   <p class="note">Петли без шва. Звук только по кнопке.</p></div>
-  <div class="scenes" id="g-sc"></div>
- </div>
-</div></section>
-
-<section id="who"><div class="wrap">
- <div class="sh"><span class="num">[03]</span><h2 class="t" aria-label="не он">не <span class="w" aria-hidden="true">э</span>н</h2></div>
- <p class="sub">Одно окно на двоих. Вместе никогда. С версии 47 в нём живёт подменыш, а ДЕМОН приходит в гости.</p>
- <div class="two">
-  <div class="card p"><div class="bar"><span>▚▚ ПОДМЕНЫШ · ФОРМА 18×14</span><b>НЕ ОН</b></div>
-   <h3>ПОДМЕНЫ<span class="w">Щ</span> <span class="rom">podmenysh · changeling</span></h3>
-   <p class="mut">Подменыш из сказок: вещь, оставленная вместо настоящей. Чёрная плоть, красный контур, длинные рога, одна неправильная буква в заголовке.</p>
-   <ol><li data-n="01"><span><b>Без плавности.</b> Рывок, пауза, скачок, как harsh noise. Даже на этой странице.</span></li>
-   <li data-n="02"><span><b>Раньше бита.</b> На 30–90 мс раньше каждого кика.</span></li>
-   <li data-n="03"><span><b>Душа уходит.</b> Перед дропом красное покидает тело. На первом кике взрыв.</span></li>
-   <li data-n="04"><span><b>Голод.</b> Жёсткое кормит, тихое морит. Голодный уходит, ДЕМОН возвращается.</span></li>
-   <li data-n="05"><span><b>Жрёт копию.</b> Подделывает его танцы и нарочно ошибается.</span></li></ol></div>
-  <div class="card d"><h3>ДЕМОН <span class="rom">demon</span></h3>
-   <p class="mut">Фиолетовый пиксельный зверь 14×10, один зелёный глаз за визором.</p>
-   <ol><li data-n="01"><span><b>Три уха.</b> Живое, карта песни и понимание, о чём она.</span></li>
-   <li data-n="02"><span><b>Свидетель.</b> Песня главная. Он реагирует только на большое.</span></li>
-   <li data-n="03"><span><b>Говорит дважды.</b> «ВОТ ОНО.» и «…СЛЫШИШЬ?» на пике.</span></li></ol></div>
- </div>
-</div></section>
-
-<section id="gallery"><div class="wrap">
- <div class="sh"><span class="num">[04]</span><h2 class="t" aria-label="галерея">гал<span class="w" aria-hidden="true">я</span>рея</h2></div>
- <p class="sub">Двадцать сцен из настоящего движка. Листай ряд, жми на сцену.</p>
- <div id="gal"></div>
-</div></section>
-
-<section id="how"><div class="wrap">
- <div class="sh"><span class="num">[05]</span><h2 class="t" aria-label="как сделано">как сд<span class="w" aria-hidden="true">ё</span>лано</h2></div>
- <p class="sub">Питомец для Linux Mint: Python, GTK3, cairo. Картинки, музыка и PV сделаны кодом.</p>
- <div class="how">
-  <div class="card"><span class="big">01</span><h3>Настоящие кадры</h3><p>GIF и PV рисует родной код питомца, песня идёт ему в ухо вместо живого звука.</p></div>
-  <div class="card"><span class="big">02</span><h3>Песня с нуля</h3><p>Синтез в Python, без сэмплов. Одна мелодия, восемь жанров. ПОДДЕЛКА это она же в ×1.30.</p></div>
-  <div class="card"><span class="big">03</span><h3>В такт</h3><p>Песня пишет карту кика, снейра и хэта. PV и страница читают её, поэтому взрыв ровно на кике.</p></div>
- </div>
-</div></section>
-
-<section id="words"><div class="wrap">
- <div class="sh"><span class="num">[06]</span><h2 class="t" aria-label="слова">слов<span class="w" aria-hidden="true">ъ</span></h2></div>
- <p class="sub">Их мир говорит по-русски, капсом. Наведи на слово: оно перекуётся в латиницу.</p>
- <div class="gl" id="gloss"></div>
-</div></section>
-
-<section id="get"><div class="wrap">
- <div class="sh"><span class="num">[07]</span><h2 class="t" aria-label="скачать">скач<span class="w" aria-hidden="true">ю</span>ть</h2></div>
- <p class="sub">Всё лежит в открытом репо. Код GNU GPL v3, арт и музыка CC BY-SA 4.0.</p>
- <div class="get">
-  <div class="card p"><div class="bar"><span>▚▚ ЗАПУСК · руками</span><b>LINUX</b></div>
-   <p class="mut">Нужно: Linux Mint (Cinnamon, X11), Python 3, GTK3, cairo, PipeWire, cava.</p>
-   <pre class="code" id="cmd" tabindex="0"><em># 1 · забрать</em>
-git clone https://github.com/zumdudd/demon.git &amp;&amp; cd demon
-<em># 2 · положить</em>
-mkdir -p ~/.local/lib ~/.local/bin
-cp -r lib/zarya ~/.local/lib/
-cp bin/zarya-* ~/.local/bin/ &amp;&amp; chmod +x ~/.local/bin/zarya-*
-<em># 3 · запустить</em>
-zarya-daemon-desk</pre>
-   <div class="btns" style="margin-top:16px"><button class="pill hot" id="copy">копировать</button><a class="pill" href="https://github.com/zumdudd/demon/archive/refs/heads/main.zip">zip</a><a class="pill" href="https://github.com/zumdudd/demon">github</a></div>
-   <p class="note">Сделано под один ПК: пути правь сам · built for one PC, adapt the paths.</p>
-   <div class="build"><div class="stage"><img class="px" src="assets/gifs/stroitsya-v1.gif" alt="ДЕМОН и ПОДМЕНЫШ дерутся за то, кто строит первым" width="416" height="144"></div>
-    <p>установщик в одну строку:<br><b>СТРОИТСЯ</b> <span class="rom">under construction</span></p></div>
-  </div>
-  <div class="card"><h3>где что <span class="rom">where</span></h3>
-   <ul class="files">
-    <li><code>docs/</code><span>эта страница</span></li>
-    <li><code>media/gifs/</code><span>21 GIF</span></li>
-    <li><code>media/video/v2/</code><span>PV, mp4 и webm</span></li>
-    <li><code>media/track/</code><span>трек и его карта</span></li>
-    <li><code>lib/zarya/</code><span>код питомцев, карта в INDEX.md</span></li>
-    <li><code>bin/</code><span>запуск</span></li>
-    <li><code>tools/</code><span>рендер GIF, трека и PV</span></li>
-    <li><code>CHANGELOG.md</code><span>история</span></li>
-   </ul></div>
- </div>
-</div></section>
-<div class="wrap more"><a href="plenki/"><b>плёнки</b><i>что крутит ШУМ</i></a><a href="sledy/"><b>следы</b><i>из чего сделан шум</i></a></div>
+  <aside class="side">
+   <div class="stage" id="stage"><canvas class="px" id="heroCv" width="214" height="240"></canvas><img class="px" id="pvImg" alt="" hidden><span class="tag" id="stTag">REC</span><div class="ln"><span id="stFx">&gt; resident</span><b id="stSt">WATCHING</b></div></div>
+   <p data-t="stageNote"></p>
+   <div class="cage" id="cage"><canvas class="px" id="cageCv" width="432" height="176"></canvas><span class="cl">ДЕМОН · <span data-t="locked"></span></span><button class="btn secret" id="help" hidden><span data-t="help"></span></button></div>
+  </aside>
+ </section>
 </main>
 
-<footer id="foot"><div class="wrap">
- <p class="bye" aria-label="он тут.">он т<span class="w" aria-hidden="true">ю</span>т.</p>
- <p class="tag">НЕ ОН ⇢ <b>ТЫ</b> · он слышал, как ты скроллишь.</p>
- <div class="cols">
-  <div><p class="who">ДЕМОН &amp; ПОДМЕНЫШ by ШУМ <span class="rom">shum · noise</span></p>
-  <p>Идея и направление: ШУМ. Сделано с Claude (Anthropic).<br>
-  Код: GNU GPL v3 · Арт: CC BY-SA 4.0 · Музыка: ШУМ × Claude, синтез с нуля, CC BY-SA 4.0.<br>
-   <a href="https://github.com/zumdudd/demon/blob/main/LEGAL.md">LEGAL</a> · 
-  <a href="https://github.com/zumdudd/demon">github.com/zumdudd/demon</a></p></div>
-  <button class="pill" id="banish">✕ изгнать</button>
+<!-- windows that don't stay closed -->
+<style>
+#wins{position:fixed;inset:0;z-index:60;pointer-events:none}
+.win{position:absolute;pointer-events:auto;width:min(360px,88vw);background:var(--card);border:2px solid var(--line2);clip-path:var(--notch);box-shadow:8px 8px 0 rgba(0,0,0,.55)}
+.win.copy{border-color:var(--red)}.win.copy .wt{background:var(--wine)}
+.win .wt{display:flex;align-items:center;gap:10px;padding:0 0 0 12px;background:var(--line);font:700 12px var(--mono);letter-spacing:.06em;color:var(--mut);cursor:grab;user-select:none;touch-action:none}
+.win .wt span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px 0}
+.win .wt button{width:44px;height:36px;border:0;border-left:2px solid var(--line2);background:var(--void);color:var(--red);font:700 15px var(--mono)}
+.win .wt button:hover{background:var(--red);color:var(--void)}
+.win .wb{padding:12px;max-height:min(56vh,480px);overflow:auto;font-size:15px}
+.win .wb img{display:block;width:100%;max-height:260px;object-fit:contain;background:var(--stage)}.win .wb video{display:block;width:100%}.win.film{width:min(640px,94vw)}
+.win .wb p{margin:10px 0 0;color:var(--mut)}.win .wb p b{color:var(--ink)}
+.win pre{margin:0;padding:12px;background:var(--void);border:1px solid var(--line2);font:400 12.5px/1.6 var(--mono);color:var(--mut);white-space:pre-wrap;word-break:break-word}
+.win pre em{color:var(--dim);font-style:normal}
+.win .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.win .meter{display:flex;gap:2px;height:14px;margin-top:12px}.win .meter u{flex:1;background:var(--line)}.win .meter u.on{background:var(--red)}
+.win dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font:400 13px var(--mono)}.win dt{color:var(--ink);font-weight:700}.win dd{margin:0;color:var(--dim)}
+.win ol{margin:8px 0 0;padding-left:20px;color:var(--mut)}.win ol b{color:var(--ink)}
+.win.grab{animation:grab .25s steps(2) infinite}
+@keyframes grab{0%{translate:0 0}50%{translate:3px -2px}100%{translate:-2px 2px}}
+@media(max-width:600px){.win{left:4vw!important;width:92vw}}
+</style>
+<div id="wins" aria-live="polite"></div>
+
+<!-- 4 · the wall (kept: the tiled pattern) -->
+<style>
+footer{position:relative;z-index:65;margin-top:clamp(60px,10vw,140px);border-top:2px solid var(--line2);background-color:var(--void);background-size:260px;image-rendering:pixelated;padding:clamp(60px,9vw,120px) max(3vw,14px) 40px}
+.fin{max-width:1240px;margin:0 auto}
+.bye{font:900 clamp(64px,15vw,210px)/.85 var(--disp);margin:0;letter-spacing:-.04em}
+.tagl{font:400 14px var(--mono);color:var(--mut);margin:18px 0 34px}.tagl b{color:var(--red)}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:clamp(18px,3vw,40px);align-items:start;background:rgba(10,4,6,.9);padding:20px;border:1px solid var(--line2)}
+.cols p{margin:0 0 8px;font-size:14px;color:var(--mut)}.cols .who{font:900 17px var(--disp);color:var(--ink)}
+.chants{font:italic 400 17px/1.6 var(--old);color:var(--blood);margin:0;padding:0;list-style:none}
+.chants li:nth-child(3n){color:var(--red)}
+.modes{display:flex;flex-direction:column;gap:8px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+</style>
+<footer id="foot">
+ <div class="fin">
+  <p class="bye" aria-label="он тут.">он т<span class="w" aria-hidden="true">ю</span>т.</p>
+  <p class="tagl" data-t="bye"></p>
+  <div class="cols">
+   <div><p class="who">ДЕМОН &amp; ПОДМЕНЫШ by ШУМ <span class="rom">shum · noise</span></p>
+    <p>Идея, направление и отбор: ШУМ · Инструменты: Claude Opus 5.5 (Anthropic) · Версия: v4 «ЗАХВАТ».</p>
+    <p>Код: GNU GPL v3 · Арт: CC BY-SA 4.0 · Музыка: ШУМ × Claude, синтез с нуля, CC BY-SA 4.0.</p>
+    <p><a href="https://github.com/zumdudd/demon/blob/main/LEGAL.md">LEGAL</a> · <a href="https://github.com/zumdudd/demon">github.com/zumdudd/demon</a></p></div>
+   <ul class="chants" id="chants" aria-label="песнопения, вымысел"></ul>
+   <div class="modes"><button class="btn" id="banish">✕ изгнать</button><button class="btn" id="mode"></button></div>
+  </div>
  </div>
-</div></footer>
-
-<div class="hud" id="hud" aria-hidden="true"><span class="hl">ГОЛОД</span><span class="hm" id="hm"></span><span class="hs" id="hs">СМОТРИТ</span><button id="hudBan" tabindex="-1" title="Изгнать · banish it">✕</button></div>
-
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Сцена"><div class="lb-s"><img class="px" id="lb-i" alt=""></div><p id="lb-p"></p><button class="pill" id="lb-x">закрыть</button></div>
+</footer>
+</div>
 
 <script>
-/* ДЕМОН & ПОДМЕНЫШ · page v3 · concept + direction: ШУМ (shum) · built with Claude (Anthropic) */
+{
+/* ---------- data (scenes, song parts, words) from v3 ---------- */
 const SC = {
  'hero-demon':['ДЕМОН','demon','Танцует. Песня герой, он чувствует её.'],
  'hero-podmenysh':['ПОДМЕНЫШ','podmenysh','В его теле. Щёлкает в бит, без плавности.'],
@@ -435,15 +290,18 @@ const GLOSS=[['ДЕМОН','demon','violet, listens'],['ПОДМЕНЫШ','podme
  ['КРИК','krik','scream'],['ПРИМАНКА','primanka','lure'],['ПОДДЕЛКА','poddelka','forgery'],['ПАСТЬ','past\'','maw'],['ПРОВАЛ','proval','failure'],
  ['ГОЛОД','golod','hunger'],['ИЗГНАТЬ','izgnat\'','banish'],['КАДР','kadr','frame'],['ВОТ ОНО.','vot ono','this is it']];
 
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], gif=n=>`assets/gifs/${n}.gif`;
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const rnd=(a,b)=>a+Math.random()*(b-a), ri=(a,b)=>Math.floor(rnd(a,b+1)), pick=a=>a[Math.floor(Math.random()*a.length)], chance=p=>Math.random()<p;
-const GLY='ПОДМЕНЫШНЕОНГОЛОДЖЁЩЯЮЭЪФЦЧБДЛИЙ0123456789ABCDEF▚▞▓';
-const TICK=83; // 12 fps: the changeling's frame rate for every effect on the page
-const store={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
 
-/* ---------- bus: kicks, real (from the loops, ВПЕРЕДИ: 60 ms early) or idle ---------- */
-const bus={subs:[],on(f){this.subs.push(f)},kick(s){this.subs.forEach(f=>f(s))},audio:false,level:0,part:null};
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],gif=n=>`assets/gifs/${n}.gif`;
+const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),pick=a=>a[Math.floor(Math.random()*a.length)],chance=p=>Math.random()<p;
+const GLY='ПОДМЕНЫШНЕОНГОЛОДЖЁЩЯЮЭЪФЦЧБДЛИЙѢѦѪѠ0123456789ABCDEF▚▞▓';
+const TICK=83;
+const store={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+const bus={subs:[],on(f){this.subs.push(f)},kick(s){this.subs.forEach(f=>f(s))},audio:false};
+/* CALM = no flashes: set by the warning, defaulted by prefers-reduced-motion. FLASH caps anything that flips light at ≤3 per second. */
+let CALM=store.get('shum-calm')==='1'||(store.get('shum-calm')===null&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+let lastFlash=0;const flashOK=()=>{if(CALM)return false;const n=performance.now();if(n-lastFlash<350)return false;lastFlash=n;return true};
 
 /* ---------- tiny GIF decoder (so the page can take the red out of its body) ---------- */
 function lzw(mcs,data,npix){const out=new Uint8Array(npix),clear=1<<mcs,eoi=clear+1;let size=mcs+1,mask=(1<<size)-1,next=eoi+1;
@@ -528,229 +386,356 @@ class Sprite{
   if(fx.m==='split'&&fx.k<3){ctx.globalAlpha=.35;ctx.drawImage(this.off,fx.dx*s,0,W,H);ctx.drawImage(this.off,-fx.dx*s,0,W,H);ctx.globalAlpha=1}}
 }
 
-/* ---------- the field: pixels going around the whole page, in snaps ---------- */
-const field=$('#field'),fctx=field.getContext('2d'),fxc=$('#fx'),xctx=fxc.getContext('2d'),arc=$('#arms'),actx=arc.getContext('2d');
-let VW=0,VH=0,CELL=4;
-function resize(){VW=innerWidth;VH=innerHeight;CELL=VW<600?3:4;[field,fxc,arc].forEach(c=>{c.width=VW;c.height=VH})}
-resize();addEventListener('resize',()=>{resize();seed()});
-const COL={dust:['#4C0D1C','#4C0D1C','#5E1020','#881B22','#881B22','#C81E3F','#FF2244','#F2DCE0'],demon:['#2C2560','#3B3373','#4A3C8F','#7B4DFF','#9D7BFF','#8FD9A8']};
-let P=[],worms=[],rain=[],stuck=[],T=0,hop=0,mouse={x:-999,y:-999,vx:0,vy:0,t:0};
-function seed(){const gw=VW/CELL,gh=VH/CELL,n=Math.round(VW*VH/(VW<600?9000:7000));P=[];
- for(let i=0;i<n;i++)P.push({x:ri(0,gw),y:ri(0,gh*1.6),k:chance(.28)?'drift':'dust',c:Math.random(),s:chance(.12)?2:1,trail:[]});
- worms=[];for(let i=0;i<(VW<600?2:4);i++){const x=ri(0,gw),y=ri(0,gh);worms.push({x,y,d:ri(0,3),body:Array.from({length:ri(6,14)},()=>[x,y])})}}
-seed();
-addEventListener('pointermove',e=>{const now=performance.now(),dt=Math.max(16,now-mouse.t);mouse.vx=(e.clientX-mouse.x)/dt;mouse.vy=(e.clientY-mouse.y)/dt;mouse.x=e.clientX;mouse.y=e.clientY;mouse.t=now},{passive:true});
-const DIRS=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
-function fieldTick(){const gw=Math.ceil(VW/CELL),gh=Math.ceil(VH/CELL),dm=document.documentElement.classList.contains('demon'),pal=dm?COL.demon:COL.dust;T++;
- // ВПЕРЕДИ: the pixels flee where the cursor is going, not where it is
- const ax=(mouse.x+mouse.vx*160)/CELL,ay=(mouse.y+mouse.vy*160)/CELL,h=hop;hop=0;
- const sy=(scrollY*.22/CELL)|0;
- fctx.clearRect(0,0,VW,VH);
- for(const p of P){
-  if(p.k==='dust'){if(chance(dm?.18:.38))p.y-=1;if(chance(.12))p.x+=chance(.5)?1:-1;if(h)p.y-=ri(1,1+h)}
-  else{const a=Math.sin(p.x*.045+T*.021)*2.1+Math.cos(p.y*.038-T*.017)*2.1;const d=DIRS[((Math.round(a/(Math.PI/4))%8)+8)%8];
-   p.trail.unshift([p.x,p.y]);if(p.trail.length>3)p.trail.pop();if(chance(dm?.3:.55)){p.x+=d[0]*(1+h);p.y+=d[1]*(1+h)}}
-  const py=((p.y-sy)%(gh*1.6)+gh*1.6)%(gh*1.6);
-  const dx=p.x-ax,dy=py-ay;if(dx*dx+dy*dy<64){p.x+=Math.sign(dx||1)*2;p.y+=Math.sign(dy||1)*2}
-  if(p.x<0)p.x+=gw;if(p.x>gw)p.x-=gw;if(p.y<-gh*.3)p.y+=gh*1.6;
-  if(py>gh)continue;const ci=Math.min(pal.length-1,Math.floor(p.c*pal.length));
-  if(p.k==='drift'){fctx.fillStyle=pal[0];p.trail.forEach(([tx,ty])=>{const tyy=((ty-sy)%(gh*1.6)+gh*1.6)%(gh*1.6);fctx.fillRect(tx*CELL,tyy*CELL,CELL,CELL)})}
-  // ЗВЁЗДОЧКИ: a light pixel turns into a red eye for one frame
-  fctx.fillStyle=(ci===pal.length-1&&chance(.04))?'#FF2244':pal[ci];fctx.fillRect(p.x*CELL,py*CELL,CELL*p.s,CELL*p.s)}
- if(!dm){for(const w of worms){const steps=1+(h?2:0);for(let s=0;s<steps;s++){if(chance(.16))w.d=(w.d+(chance(.5)?1:3))%4;const d=[[1,0],[0,1],[-1,0],[0,-1]][w.d];
-    w.x=(w.x+d[0]+gw)%gw;w.y=(w.y+d[1]+gh)%gh;w.body.unshift([w.x,w.y]);w.body.pop()}
-   w.body.forEach(([x,y],n)=>{fctx.fillStyle=n===0?'#FF2244':n<3?'#881B22':'#4C0D1C';fctx.fillRect(x*CELL,y*CELL,CELL,CELL)})}
-  // СБОЙ: pixel rain, frozen on kick frames
-  if(chance(bus.audio?.25:.07))rain.push({x:ri(0,gw),y:-3,v:ri(3,5)});
-  rain=rain.filter(r=>{if(!h)r.y+=r.v;fctx.fillStyle='#4C0D1C';fctx.fillRect(r.x*CELL,(r.y-3)*CELL,CELL,CELL*3);fctx.fillStyle='#FF2244';fctx.fillRect(r.x*CELL,r.y*CELL,CELL,CELL);return r.y<gh+4})
-  stuck.forEach(s=>{fctx.fillStyle=s.c;fctx.fillRect(s.x,s.y,CELL,CELL)})}}
 
-/* ---------- fx: cables (behind the content, never over the gallery), slabs and bursts (above, never clickable) ---------- */
-let arms=[],slabs=[],bursts=[];const A=8;
-function spawnArm(target){const side=ri(0,3),gw=Math.ceil(VW/A),gh=Math.ceil(VH/A);
- let tx,ty;if(target){tx=target[0]/A|0;ty=target[1]/A|0}else{const els=$$('.tile,.stage,.card,h2.t,.pill,.film').filter(e=>{const r=e.getBoundingClientRect();return r.bottom>40&&r.top<VH-40&&r.width>0&&!e.closest('#gallery')});
-  if(els.length&&chance(.75)){const e=pick(els),r=e.getBoundingClientRect();tx=(side===0?r.left:side===1?r.right:rnd(r.left,r.right))/A|0;ty=(side===2?r.top:side===3?r.bottom:rnd(r.top,r.bottom))/A|0;arms.grab=e}else{tx=mouse.x>0?mouse.x/A|0:ri(8,gw-8);ty=mouse.y>0?mouse.y/A|0:ri(8,gh-8)}}
- {const gr=$('#gallery').getBoundingClientRect();if(ty*A>=gr.top-A&&ty*A<=gr.bottom+A){arms.grab=null;return}}// never over the gallery
- const start=side===0?[-1,ri(2,gh-2)]:side===1?[gw,ri(2,gh-2)]:side===2?[ri(2,gw-2),-1]:[ri(2,gw-2),gh];
- const path=[start];let [x,y]=start,guard=0;while((x!==tx||y!==ty)&&guard++<400){const dx=tx-x,dy=ty-y;
-  if(chance(.12)){if(Math.abs(dx)>Math.abs(dy))y+=chance(.5)?1:-1;else x+=chance(.5)?1:-1}else if(Math.random()<Math.abs(dx)/(Math.abs(dx)+Math.abs(dy)))x+=Math.sign(dx);else y+=Math.sign(dy);path.push([x,y])}
- const el=arms.grab||null;arms.grab=null;arms.push({path,n:1,hold:ri(8,18),phase:'grow',el,out:chance(.5)?'cut':'back'})}
-function drawCell(ctx,x,y,s,edge,fill){ctx.fillStyle=edge;ctx.fillRect(x,y,s,s);ctx.fillStyle=fill;ctx.fillRect(x+2,y+2,s-4,s-4)}
-function fxTick(){xctx.clearRect(0,0,VW,VH);actx.clearRect(0,0,VW,VH);const dm=document.documentElement.classList.contains('demon');const edge=dm?'#9D7BFF':'#FF2244';
- arms=arms.filter(a=>{if(a.phase==='grow'){a.n=Math.min(a.path.length,a.n+Math.max(ri(3,5),Math.ceil(a.path.length/ri(9,13))));if(a.n===a.path.length){a.phase='hold';if(a.el)a.el.classList.add('grab')}}
-  else if(a.phase==='hold'){if(--a.hold<=0){a.phase=a.out;if(a.el)a.el.classList.remove('grab')}}
-  else if(a.phase==='back'){a.n-=ri(4,7);if(a.n<=0)return false}else if(a.phase==='cut')return false;
-  const jit=a.phase==='hold'?a.path.map(()=>chance(.12)?ri(-2,2):0):null,B=A*2,TP=9;
-  const sz=i=>{const t=a.n-1-i;return t>=TP?B:Math.max(6,Math.round(6+t*(B-6)/TP))};
-  // a glitch cable, not a limb: red edge all round, black core, it thins toward the tip (drawn behind the content)
-  actx.fillStyle=edge;for(let i=0;i<a.n;i++){const [x,y]=a.path[i],s=sz(i),o=(B-s)/2;actx.fillRect(x*A+o-2+(jit?jit[i]:0),y*A+o-2,s+4,s+4)}
-  actx.fillStyle='#06060C';for(let i=0;i<a.n;i++){const [x,y]=a.path[i],s=sz(i),o=(B-s)/2;actx.fillRect(x*A+o+(jit?jit[i]:0),y*A+o,s,s)}
-  actx.fillStyle='#4C0D1C';for(let i=5;i<a.n-TP;i+=7){const [x,y]=a.path[i];actx.fillRect(x*A+4,y*A+4,B-8,3)}
-  // the tip: one lit plug and two loose pixels. No hand, no fingers.
-  if(a.phase==='hold'||(a.phase==='grow'&&a.n>=a.path.length-1)){const [x,y]=a.path[a.n-1];actx.fillStyle=edge;actx.fillRect(x*A+5,y*A+5,6,6);if(chance(.5))for(let k=0;k<2;k++)actx.fillRect(x*A+ri(-14,22),y*A+ri(-14,22),4,4)}
-  return true});
- {const gr=$('#gallery').getBoundingClientRect();if(gr.bottom>0&&gr.top<VH)actx.clearRect(gr.left,gr.top,gr.width,gr.height)}// the gallery is never covered
- slabs=slabs.filter(s=>{xctx.fillStyle='#06060C';xctx.fillRect(s.x,s.y,s.w,s.h);xctx.fillStyle=edge;xctx.fillRect(s.x,s.y,s.w,2);if(s.h>14)xctx.fillRect(s.x,s.y+s.h-2,s.w,2);xctx.fillRect(s.x,s.y,2,s.h);
-  if(s.txt){xctx.font='700 12px "JetBrains Mono",monospace';xctx.fillStyle=edge;xctx.fillText(s.txt,s.x+10,s.y+s.h/2+4)}return --s.life>0});
- bursts=bursts.filter(b=>{b.k++;for(const q of b.p){if(b.k<9){q.x+=q.vx;q.y+=q.vy}else if(b.k>12){const rx=q.ox-q.x,ry=q.oy-q.y;q.x+=Math.round(rx*.35);q.y+=Math.round(ry*.35)}
-   if(b.k>12&&chance(.08)&&stuck.length<6&&b.k===14){stuck.push({x:q.x,y:q.y,c:'#FF2244'})}
-   xctx.fillStyle=q.c;xctx.fillRect(q.x,q.y,q.s,q.s)}return b.k<24})}
-function slabStorm(n=ri(1,3)){for(let i=0;i<n;i++){const w=ri(60,Math.min(380,VW*.5)),h=pick([6,10,18,34,58]);slabs.push({x:ri(0,VW-w),y:ri(60,VH-h),w,h,life:ri(2,4),txt:h>30&&chance(.6)?pick(['НЕ ОН','0xДЕМ0Н','ПРОПУСК','▚▚ 4F 4E','ГОЛОД'])+'':''})}}
-function burst(x,y,n=150,cols){const b={k:0,p:[]};for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=rnd(6,34);b.p.push({x,y,ox:x+ri(-30,30),oy:y+ri(-30,30),vx:Math.round(Math.cos(a)*v),vy:Math.round(Math.sin(a)*v),s:pick([4,4,6,8]),c:pick(cols||['#FF2244','#FF2244','#881B22','#06060C','#F2DCE0','#C81E3F'])})}bursts.push(b)}
-function shiftPage(){const m=$('main');m.classList.add(chance(.5)?'shift':'shift2');setTimeout(()=>m.classList.remove('shift','shift2'),TICK*ri(1,2))}
 
-/* ---------- one wrong letter in every title; sometimes the whole word turns ---------- */
-function corrupt(el){if(!el||el.dataset.busy)return;el.dataset.busy=1;const html=el.innerHTML,txt=el.textContent;let k=0;
- const iv=setInterval(()=>{el.textContent=[...txt].map(c=>c===' '?' ':chance(.55)?pick(GLY):c).join('');if(++k>=ri(2,4)){clearInterval(iv);el.innerHTML=html;delete el.dataset.busy}},TICK)}
-function forge(el,from,to,cb){let i=0;el.textContent=from;const iv=setInterval(()=>{i++;el.textContent=to.slice(0,i)+from.slice(i);if(i>=Math.max(from.length,to.length)){clearInterval(iv);cb&&cb()}},TICK*1.4)}
+/* ---------- language: follows the infection. en at boot, ru once it's in, chant at the bottom ---------- */
+const T={
+ notHim:{en:'NOT HIM',ru:'НЕ ОН'},
+ lede:{en:'A pixel changeling lives in a Linux desktop pet. It took ДЕМОН\'s place, hears your music and explodes on the drop.',ru:'Пиксельный подменыш живёт в питомце на рабочем столе Linux. Он занял место ДЕМОНА, слышит твою музыку и взрывается на дропе.',ch:'ѿ шѹма ѧвисѧ и въ шѹмъ ѿидетъ.'},
+ stageNote:{en:'drawn by the pet\'s own code. point at a scene, it takes its place.',ru:'рисует родной код питомца. наведи на сцену, он займёт её место.',ch:'тѣлесе нѣсть, ѧзыкъ же глаголетъ.'},
+ bye:{en:'NOT HIM → YOU · it heard you scroll.',ru:'НЕ ОН ⇢ ТЫ · он слышал, как ты скроллишь.',ch:'ѧзъ въ стѣнѣ твоей.'},
+ vGif:{en:'GIF',ru:'КАДРЫ'},vIdx:{en:'INDEX',ru:'ИНДЕКС'},locked:{en:'dead here',ru:'мёртв'},help:{en:'let him in',ru:'впусти его'},
+ mAbout:{en:'about',ru:'что это'},mPV:{en:'PV',ru:'ПВ'},mWords:{en:'words',ru:'слова'},mGet:{en:'download',ru:'скачать'},mTapes:{en:'tapes ↗',ru:'плёнки ↗'},mTraces:{en:'traces ↗',ru:'следы ↗'}
+};
+const CHANT=['ѿ шѹма ѧвисѧ и въ шѹмъ ѿидетъ.','не онъ. не онъ. не онъ.','тѣлесе нѣсть, ѧзыкъ же глаголетъ.','закрой ѡдно, придѫтъ двое.','плоть ѿ пиксела, кровь ѿ кика.','ѧзъ въ стѣнѣ твоей.','слышѫ дропъ прежде тебе.','имѧ моё шѹмъ, и ѧзъ не ѡдинъ.','душа вонъ, тѣло пѹсто, мѣсто занѧто.','кормите мѧ тѧжкимъ, тихое мѧ морит.'];
+const WALL=[0,2,5,8];
+let INF=0;
+function setText(el,l){const t=T[el.dataset.t];el.dataset.l=l;el.textContent=t[l]}
+function forge(el,from,to,cb){if(el._iv)clearInterval(el._iv);let i=0;const n=Math.max(from.length,to.length),step=Math.max(1,Math.ceil(n/12));
+ el._iv=setInterval(()=>{i+=step;el.textContent=[...to.slice(0,i)].join('')+[...from.slice(i)].map(c=>c===' '?' ':chance(.5)?pick(GLY):c).join('');if(i>=n){clearInterval(el._iv);el._iv=null;el.textContent=to;cb&&cb()}},TICK)}
+// a glitch: English turns Cyrillic (later: chant) for a moment, then comes back readable
+function possess(el){const t=T[el.dataset.t];if(!el.isConnected||el._iv||el.dataset.busy||el.dataset.eaten)return;el.dataset.busy=1;const ch=(t.ch||INF>.3)&&chance(.3+INF*.55),to=ch?(t.ch||pick(CHANT)):t.ru;
+ if(ch)el.classList.add('chant');forge(el,t.en,to,()=>setTimeout(()=>{forge(el,to,t.en,()=>{el.classList.remove('chant');delete el.dataset.busy})},CALM?2400:1300))}
+const WORDS=CHANT.join(' ').replace(/[.,]/g,'').split(' ').filter(w=>w.length>2);
+function possessName(el){if(!el||el._iv||el.dataset.busy)return;el.dataset.busy=1;const from=el.textContent,to=pick(WORDS).toUpperCase();el.classList.add('chant');forge(el,from,to,()=>setTimeout(()=>forge(el,to,from,()=>{el.classList.remove('chant');delete el.dataset.busy}),CALM?2000:900))}
+function setInf(v){INF=Math.max(INF,Math.min(1,v))}
 
-/* ---------- hero: the soul leaves, the scan shows code instead of it ---------- */
-let hero=null,heroDemon=null,heroCur=null,heroMode='podmenysh';
-const heroCv=$('#heroCv'),heroImg=$('#heroImg'),heroFx=$('#heroFx'),heroState=$('#heroState'),heroTag=$('#heroTag');
-function setState(ru){heroState.textContent=ru;$('#hs').textContent=ru}
-function soulOut(){if(!heroCur||heroCur.fx.m!=='none'||heroMode!=='podmenysh')return;const s=heroCur;heroFx.textContent='> ДУША ВОН';
- const path=[[0,0],[1,-1],[0,-2],[2,-4],[-1,-6],[3,-9],[1,-12],[4,-14],[2,-16]].map(([x,y])=>[x*3,y*3]);
- s.fx={m:'soul',k:0,off:[0,0],lag:ri(200,700),back:ri(14,22),trail:[]};
- const iv=setInterval(()=>{const f=s.fx;f.k++;if(f.k<4)f.off=[ri(-1,1)*2,0];
-  else if(f.k<f.back){const o=path[Math.min(path.length-1,f.k-4)];f.trail=[f.off,...f.trail].slice(0,3);f.off=[o[0]+(chance(.3)?ri(-3,3):0),o[1]];f.flick=chance(.15)}
-  else if(f.k<f.back+3){f.trail=[];f.off=[Math.round(f.off[0]*.4),Math.round(f.off[1]*.4)];f.flick=false}
-  else if(f.k===f.back+3){f.flash=1;f.off=[0,0];bus.kick(1)}
-  else{clearInterval(iv);s.fx={m:'none'};heroFx.textContent='> СБОРКА'}},TICK)}
-function scan(){if(!heroCur||heroCur.fx.m!=='none'||heroMode!=='podmenysh')return;const s=heroCur;heroFx.textContent='> СКАН · тела нет';s.fx={m:'scan',y:0};s.glyph=[];
- let hold=0;const iv=setInterval(()=>{const f=s.fx;if(f.y<s.h+6){f.y+=ri(6,14)}else if(++hold>ri(10,16)){clearInterval(iv);s.fx={m:'split',k:0,dx:4};let k=0;const j=setInterval(()=>{s.fx.k=++k;if(k>3){clearInterval(j);s.fx={m:'none'};heroFx.textContent='> НЕ ОН · он был тут'}},TICK)}},TICK)}
-async function initHero(){if(RM)return;try{hero=new Sprite(heroCv,await loadGIF('hero-podmenysh'));}catch(e){return}
- heroCv.width=642;heroCv.height=720;heroCur=hero;heroCv.hidden=false;heroImg.style.visibility='hidden';
- (function loop(now){heroCur.draw(now);requestAnimationFrame(loop)})(performance.now());
- let n=0;setInterval(()=>{if(document.hidden)return;(n++%2?scan:soulOut)()},7600);setTimeout(soulOut,2400);
- loadGIF('hero-demon').then(g=>{heroDemon=new Sprite(heroCv,g)}).catch(()=>{})}
-const NAME={h1:$('h1').innerHTML,kick:$('.kick').innerHTML};function names(d){$('h1').innerHTML=d?'ДЕМОН':NAME.h1;$('h1').setAttribute('aria-label',d?'ДЕМОН':'ПОДМЕНЫШ');$('.kick').innerHTML=d?'<s>ПОДМЕНЫШ</s> → ОН':NAME.kick}
-function toDemon(why){if(heroMode==='demon')return;heroMode='demon';setTimeout(()=>heroMode==='demon'&&names(1),TICK*10);document.documentElement.classList.add('demon');setState('ЖДЁТ');heroTag.textContent='он';
- heroFx.textContent='> '+(why||'ГНИЛЬ');
- if(heroCur&&heroDemon){const s=heroCur;s.fx={m:'rot',k:0,rot:0};let k=0;const iv=setInterval(()=>{s.fx.k=++k;s.fx.rot=k/10;if(k>=10){clearInterval(iv);s.fx={m:'none'};heroDemon.bgTo=VIOLET;heroDemon.cv=heroCv;heroCur=heroDemon;heroFx.textContent='> ДЕМОН · вернулся'}},TICK)}
- else heroImg.src=gif('hero-demon')}
-function toPod(){if(heroMode!=='demon')return;heroMode='podmenysh';const r=$('#heroStage').getBoundingClientRect();
- burst(r.left+r.width/2,r.top+r.height/2,170);slabStorm(3);shiftPage();
- let k=0;const iv=setInterval(()=>{k++;// ДВА ЛИЦА: hard flicker between them, then the infection holds
-  if(k%2)document.documentElement.classList.toggle('demon');if(hero&&heroDemon)heroCur=k%2?hero:heroDemon;
-  if(k>=5){clearInterval(iv);document.documentElement.classList.remove('demon');if(hero)heroCur=hero;else heroImg.src=gif('hero-podmenysh');heroTag.textContent='не он';names(0);heroFx.textContent='> ЗАРАЖЕНИЕ';setState('СМОТРИТ')}},TICK)}
+/* ---------- the scenes: images only. pointing at one puts it on the stage ---------- */
+const IT=Object.keys(SC).map(n=>({k:'scene',nm:SC[n][0],rm:SC[n][1],d:SC[n][2],gif:n,img:n,win:'scene',part:PARTS.findIndex(p=>p.sc.includes(n)||p.img===n)}));
+const MENU={readme:{nm:'ЧТО ЭТО',rm:'about',win:'readme'},film:{nm:'PV',rm:'promo video',win:'film'},words:{nm:'СЛОВА',rm:'words',win:'words'},get:{nm:'СКАЧАТЬ',rm:'download',win:'get'}};
+const code=i=>'ШУМ-'+String(i+1).padStart(4,'0');
+$('#grid').innerHTML=IT.map((it,i)=>`<button class="cell" data-i="${i}" aria-label="${it.nm}: ${it.d}"><div class="im"><img class="px" loading="lazy" src="${gif(it.img)}" alt=""></div>${code(i)}<br><b style="color:var(--ink)">${it.nm}</b></button>`).join('');
+let pvTimer=0;
+function fitPv(){const im=$('#pvImg'),st=$('#stage');if(!im.naturalWidth)return;const f=Math.min(st.clientWidth/im.naturalWidth,st.clientHeight/im.naturalHeight),k=f>=1?Math.floor(f):.5;im.style.width=im.naturalWidth*k+'px';im.style.height=im.naturalHeight*k+'px'}
+$('#pvImg').onload=fitPv;addEventListener('resize',fitPv);
+function preview(i){const it=IT[i],im=$('#pvImg');if(!im.src.endsWith(gif(it.img)))im.src=gif(it.img);else fitPv();im.hidden=false;$('#stage').classList.add('pv');$('#stTag').textContent=code(i)+' · '+it.nm;$('#stFx').textContent='> '+it.rm;clearTimeout(pvTimer)}
+function unpreview(){clearTimeout(pvTimer);pvTimer=setTimeout(()=>{$('#pvImg').hidden=true;$('#stage').classList.remove('pv');$('#stTag').textContent='REC';$('#stFx').textContent='> resident'},900)}
+$$('.cell').forEach(b=>{b.addEventListener('pointerenter',()=>preview(+b.dataset.i));b.addEventListener('focus',()=>preview(+b.dataset.i));b.addEventListener('pointerleave',unpreview);b.addEventListener('blur',unpreview);b.onclick=()=>open(+b.dataset.i,b)});
+$$('.mn [data-w]').forEach(b=>b.onclick=()=>spawn(MENU[b.dataset.w],false,b));
+const LIST=[[MENU.readme,'text','1 p'],[MENU.film,'film','87 s'],...PARTS.map((p,i)=>[{nm:p.t,rm:p.r,win:'loop',part:i},'loop',p.g.split('·').pop().trim()]),
+ ...IT.map(it=>[it,'scene','gif']),[MENU.words,'text','20'],[MENU.get,'file','gpl v3'],[{nm:'LEGAL',rm:'legal',href:'https://github.com/zumdudd/demon/blob/main/LEGAL.md'},'link','↗']];
+$('#rows').innerHTML=LIST.map(([it,ty,mt],i)=>{const tg=it.href?'a':'button',at=it.href?` href="${it.href}" target="_blank" rel="noopener"`:'';return `<${tg} class="row" role="listitem" data-l="${i}"${at}><span class="n">${'ШУМ-'+String(i).padStart(4,'0')}</span><span class="nm">${it.nm}</span><span class="rm">${it.rm}</span><span class="ty">${ty}</span><span class="mt">${mt}</span></${tg}>`}).join('');
+const setV=v=>{$('#ix').classList.toggle('idx',v==='idx');$('#vIdx').setAttribute('aria-pressed',v==='idx');$('#vGif').setAttribute('aria-pressed',v!=='idx');store.set('shum-view',v)};
+$('#vGif').onclick=()=>setV('gif');$('#vIdx').onclick=()=>setV('idx');setV(store.get('shum-view')||'gif');
+$$('#rows button.row').forEach(b=>{const it=LIST[+b.dataset.l][0];b.onclick=()=>{setInf(INF+.02);spawn(it,false,b)};const sc=IT.indexOf(it);if(sc>=0){b.addEventListener('pointerenter',()=>preview(sc));b.addEventListener('pointerleave',unpreview)}});
 
-/* ---------- hunger (ГОЛОД) and banishing ---------- */
-let hunger=.55,resist=0,demonTimer=null,lastBoom=0;
-const hm=$('#hm');for(let i=0;i<12;i++)hm.appendChild(document.createElement('i'));
-function drawHunger(){[...hm.children].forEach((c,i)=>c.classList.toggle('on',i<Math.round(hunger*12)))}
-drawHunger();
-function feed(v){hunger=Math.max(0,Math.min(1,hunger+v));drawHunger();
- if(hunger>=1&&performance.now()-lastBoom>30000){lastBoom=performance.now();hunger=.62;const r=$('#heroStage').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,220);slabStorm(4);shiftPage();setState('РЕКОРД');setTimeout(()=>heroMode==='podmenysh'&&setState(bus.audio?'ЖРЁТ':'СМОТРИТ'),2400)}
- if(hunger<=0&&heroMode==='podmenysh'){toDemon('ГОЛОД · ушёл голодным');clearTimeout(demonTimer);demonTimer=setTimeout(()=>{hunger=.4;drawHunger();toPod()},20000)}}
-setInterval(()=>{if(!bus.audio&&heroMode==='podmenysh')feed(-1/12/15)},2000);
-function banish(){const hud=$('#hud');if(heroMode==='demon')return;
- if(resist<1){resist++;hud.classList.remove('shake');void hud.offsetWidth;hud.classList.add('shake');setState('НЕ УЙДУ');
-  const r=hud.getBoundingClientRect();spawnArm([r.left+20,r.top+10]);spawnArm([r.right-20,r.top+10]);slabStorm(2);corrupt($('#banish'));
-  setTimeout(()=>heroMode==='podmenysh'&&setState('СМОТРИТ'),2600);return}
- resist=0;toDemon('ИЗГНАТЬ');clearTimeout(demonTimer);demonTimer=setTimeout(toPod,15000)}
-$('#banish').onclick=banish;$('#hudBan').onclick=banish;
+/* ---------- windows: our own frame. close one, sometimes two come back ---------- */
+const wins=$('#wins');let zTop=1,closes=0,copies=0;const CAP=12;
+function body(it){
+ if(it.win==='scene'){const p=PARTS[it.part];return `<img class="px" src="${gif(it.gif)}" alt="${it.nm}"><p><b>${it.nm}</b> <span class="rom">${it.rm}</span><br>${it.d}</p>`+(p?`<p>♪ ${p.t} · ${p.g}</p><div class="acts"><button class="btn hot" data-play="${it.part}">▶ loop</button></div><div class="meter" aria-hidden="true">${'<u></u>'.repeat(20)}</div>`:'')}
+ if(it.win==='film')return `<video controls playsinline preload="metadata" poster="assets/video/poster-v2.jpg"><source src="assets/video/showcase-v2.mp4" type="video/mp4"></video><p>87 секунд, одна песня, восемь жанров. Кадры рисует код питомцев, ведёт музыка. Трек демо: питомцы сделаны под живую музыку.</p>`;
+ if(it.win==='loop'){const p=PARTS[it.part];return `<img class="px" src="${gif(p.img)}" alt="${p.t}"><p><b>${p.t}</b> <span class="rom">${p.r}</span> · ${p.g}<br>${p.who}. ${p.p}</p><div class="acts"><button class="btn hot" data-play="${it.part}">▶ loop</button></div><div class="meter" aria-hidden="true">${'<u></u>'.repeat(20)}</div>`}
+ if(it.win==='readme')return `<p style="margin:0"><b>ПОДМЕНЫ<span class="w">Щ</span></b> <span class="rom">podmenysh · changeling</span><br>Вещь, оставленная вместо настоящей. Чёрная плоть, красный контур, длинные рога, рук нет.</p><ol><li><b>Без плавности.</b> Рывок, пауза, скачок.</li><li><b>Раньше бита.</b> На 30–90 мс раньше кика.</li><li><b>Душа вон.</b> Перед дропом красное покидает тело. На кике взрыв.</li><li><b>Жрёт копию.</b> Подделывает танцы ДЕМОНА и ест его.</li></ol><p><b>ДЕМОН</b> <span class="rom">demon</span><br>Фиолетовый зверь 14×10, один зелёный глаз за визором. Его заменили, ему достаются только тихие песни.</p>`;
+ if(it.win==='words')return `<dl>${GLOSS.map(([a,b,c])=>`<dt>${a}</dt><dd>${b} · ${c}</dd>`).join('')}</dl>`;
+ if(it.win==='get')return `<p style="margin:0 0 10px">Нужно: Linux Mint (Cinnamon, X11), Python 3, GTK3, cairo, PipeWire, cava.</p><pre class="cmd"><em># 1 · забрать</em>
+git clone https://github.com/zumdudd/demon.git &amp;&amp; cd demon
+<em># 2 · положить</em>
+mkdir -p ~/.local/lib ~/.local/bin
+cp -r lib/zarya ~/.local/lib/
+cp bin/zarya-* ~/.local/bin/ &amp;&amp; chmod +x ~/.local/bin/zarya-*
+<em># 3 · запустить</em>
+zarya-daemon-desk</pre><div class="acts"><button class="btn hot" data-copy>копировать</button><a class="btn" href="https://github.com/zumdudd/demon/archive/refs/heads/main.zip">zip</a><a class="btn" href="https://github.com/zumdudd/demon">github</a></div><p>Сделано под один ПК: пути правь сам. Установщик в одну строку: <b>СТРОИТСЯ</b>.</p>`;
+ return ''}
+function open(i,from){setInf(INF+.03);return spawn(IT[i],false,from)}
+function spawn(it,copy,near){if(wins.children.length>=CAP){purge();return}const w=document.createElement('section');w.className='win'+(copy?' copy':'')+(it.win==='film'?' film':'');w._it=it;
+ w.setAttribute('role','dialog');w.setAttribute('aria-label',it.nm);
+ const title=copy?`НЕ ОН · копия ${++copies}`:`${it.nm} · ${it.rm}`;
+ w.innerHTML=`<div class="wt"><span>▚▚ ${title}</span><button aria-label="закрыть · close">✕</button></div><div class="wb">${body(it)}</div>`;
+ wins.appendChild(w);const r=w.getBoundingClientRect();let x,y;
+ if(near&&near.getBoundingClientRect){const b=near.getBoundingClientRect();x=b.left+ri(10,60);y=b.top+ri(-20,40)}else{x=ri(10,Math.max(10,innerWidth-r.width-10));y=ri(70,Math.max(70,innerHeight-r.height-10))}
+ x=Math.max(6,Math.min(x,innerWidth-r.width-6));y=Math.max(64,Math.min(y,innerHeight-Math.min(r.height,innerHeight*.8)-6));
+ {const ft=$('#foot').getBoundingClientRect().top;if(ft<innerHeight)y=Math.max(64,Math.min(y,ft-r.height-8))}
+ w.style.left=x+'px';w.style.top=y+'px';w.style.zIndex=++zTop;
+ w.addEventListener('pointerdown',()=>w.style.zIndex=++zTop);drag(w);
+ w.querySelector('.wt button').onclick=()=>close(w);
+ const pb=w.querySelector('[data-play]');if(pb)pb.onclick=()=>player(+pb.dataset.play,w);
+ const cb=w.querySelector('[data-copy]');if(cb)cb.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(w.querySelector('pre').textContent);ok=true}catch(e){const rg=document.createRange();rg.selectNodeContents(w.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(rg)}cb.textContent=ok?'скопировано':'выделено · ctrl+c';setTimeout(()=>cb.textContent='копировать',2200)};
+ if(!copy)w.querySelector('.wt button').focus({preventScroll:true});
+ if(copy&&!CALM){glitchIn(w);drip(x+ri(20,r.width-20),y+Math.min(r.height,innerHeight-y-10),ri(1,3))}
+ return w}
+function glitchIn(w){let k=0;const iv=setInterval(()=>{k++;w.style.translate=k<3?`${ri(-14,14)}px 0`:'';if(k>=3)clearInterval(iv)},TICK)}
+function close(w,quiet){const it=w._it,wasCopy=w.classList.contains('copy'),r=w.getBoundingClientRect();
+ if(w.contains(curPlayerWin&&curPlayerWin.querySelector('.meter'))||w===curPlayerWin)stop();
+ w.remove();if(quiet)return;closes++;
+ if(!CALM&&flashOK())burst(r.left+r.width/2,r.top+20,90);
+ // the hydra rule, in its own body: a changeling is a copy, so closing one makes two
+ if(it.win!=='film'&&!cleaning&&chance(.42+INF*.4)){const say=pick(CHANT),m=INF>.55&&chance(.45)?3:2;for(let n=0;n<m;n++)setTimeout(()=>spawn(it,true,{getBoundingClientRect:()=>({left:r.left+[-50,60,10][n],top:r.top+[-10,50,110][n]})}),TICK*(3+n*4));
+  setInf(INF+.04);toast(say)}
+ else if(wasCopy&&!CALM)drip(r.left+r.width/2,r.bottom,2)}
+// the cage: ДЕМОН is dead here. his own frame, on his back, broken in pieces, rotted by removing pixels (his palette is never repainted).
+// when the copies pile up he half-revives: pieces twitch together, his eye comes back, a whisper appears. his help lasts ~18 s.
+let cleaning=false,nextSelf=0,corpse=null,revive=0,saveUntil=0,savedE=0;
+// three dead bodies, one picked at random on every load: ОСЕЛ slump · РАЗОБРАН taken apart · ПУСТОЙ hollow.
+// all from his own 14×10 cell grid and locked colours. dead / twitching on the kick when a loop plays / reviving when the whisper is up.
+const DC={V:'#7B4DFF',L:'#9D7BFF',D:'#07060D',G:'#8FD9A8',P:'#F29AB4'};
+const DBASE=['..VV......VV..','..VVVVVVVVVV..','.VLLLLLLLLLLV.','.VDDDDDDDDDDV.','.VDDDDGGDDDDV.','.VDDDDDDDDDDV.','.VVVVVVVVVVVV.','.VVVVVVVVVVVV.','.V.VV.VVV.V.V.','.V..V..V....V.'];
+const DB=[];DBASE.forEach((r,y)=>[...r].forEach((c,x)=>{if(c!=='.')DB.push({x,y,c})}));
+const DROT=new Set(DB.filter((_,i)=>(i*37%11)<3).map(p=>p.x+','+p.y)),dAlive=p=>!DROT.has(p.x+','+p.y),DGW=30,DGH=16,DGROUND=14;
+function dSlump(st){const o=[],live=st.live;for(const p of DB){if(!dAlive(p)&&live<1)continue;if(p.c==='G'&&live<.6&&!st.flick)continue;let x=p.x+8,y=p.y+4;
+  if(live<1){y+=Math.round((1-live)*Math.max(0,(7-p.y))*.6);if(p.y<=1&&p.x>=10){x=p.x+12;y=DGROUND-1}if(p.y>=3&&p.y<=5)x+=Math.round((1-live)*2);if(p.y>=8)x+=p.x<7?-Math.round((1-live)*2):Math.round((1-live)*2)}
+  if(st.jerk&&p.y<8)y-=1;o.push([x,y,p.c])}return o}
+const DPIECES=[{f:p=>p.y===0&&p.x<7,at:[0,14]},{f:p=>p.y>=1&&p.y<=5,at:[3,10]},{f:p=>p.y===0&&p.x>=7,at:[16,14]},{f:p=>p.y>=8,at:[18,11]},{f:p=>p.y===6||p.y===7,at:[18,13]}];
+function dApart(st){const o=[],live=st.live;DPIECES.forEach((pc,i)=>{const own=DB.filter(pc.f);const mx=Math.min(...own.map(p=>p.x)),my=Math.min(...own.map(p=>p.y));
+  const hx=pc.at[0]-mx,hy=pc.at[1]-my,dx=Math.round(hx+(8-hx)*live),dy=Math.round(hy+(4-hy)*live),hop=st.wave===i?-1:0;
+  for(const p of own){if(!dAlive(p)&&live<1)continue;if(p.c==='G'&&live<.6&&!st.flick)continue;o.push([p.x+dx,p.y+dy+hop,p.c])}});return o}
+const DSET=new Set(DB.map(p=>p.x+','+p.y)),dEdge=p=>!(DSET.has((p.x-1)+','+p.y)&&DSET.has((p.x+1)+','+p.y)&&DSET.has(p.x+','+(p.y-1))&&DSET.has(p.x+','+(p.y+1)));
+function dHollow(st){const o=[],live=st.live,fill=Math.round(live*10);for(const p of DB){const ed=dEdge(p),inner=!ed&&!(p.y>=3&&p.y<=5);
+  if(inner&&(9-p.y)>=fill)continue;if(!dAlive(p)&&live<1&&!ed)continue;if(p.c==='G'&&live<.6&&!st.flick)continue;
+  let x=p.x+8+(st.sway||1)*Math.round((1-live)*(9-p.y)/3),y=p.y+4;if(p.y>=3&&p.y<=5&&live<1)y+=Math.round((1-live)*2);o.push([x,y,p.c])}return o}
+const DEAD=[['ОСЕЛ',dSlump],['РАЗОБРАН',dApart],['ПУСТОЙ',dHollow]][ri(0,2)];
+const dst={live:0,flick:false,jerk:false,wave:-1,sway:1};
+bus.on(s=>{dst.jerk=s>.6;dst.wave=(dst.wave+1)%5;dst.sway=-dst.sway});
+async function initCage(){corpse=1}
+function cageTick(){const cv=$('#cageCv');if(!corpse||!cv.offsetParent)return;const x=cv.getContext('2d'),W=cv.width,H=cv.height,K=Math.floor(Math.min(W/DGW,H/DGH)),ox=Math.round((W-DGW*K)/2),oy=H-DGH*K;
+ const tgt=cleaning?1:revive>0?Math.min(.6,revive):0;dst.live=Math.round(tgt*5)/5;dst.flick=chance(.03);
+ x.fillStyle='#2B1C21';x.fillRect(0,0,W,H);x.fillStyle='#4A3C8F';x.fillRect(0,oy+(DGROUND+1)*K,W,2);
+ const cs=DEAD[1](dst),occ=new Set(cs.map(([cx,cy])=>cx+','+cy));
+ for(const [cx,cy,c] of cs)if((c==='V'||c==='L')&&!occ.has((cx-1)+','+cy)){x.fillStyle=DC.P;x.fillRect(ox+(cx-1)*K,oy+cy*K,K,K)}
+ for(const [cx,cy,c] of cs){x.fillStyle=DC[c];x.fillRect(ox+cx*K,oy+cy*K,K,K)}
+ if(!bus.audio){dst.jerk=false;dst.wave=-1}else if(chance(.3))dst.jerk=false}
+// the whisper: small, above everything, faint; one beat every few seconds it reaches a readable violet (#7B4DFF, 4.2:1)
+const wh=document.createElement('button');wh.id='whisper';wh.hidden=true;wh.innerHTML='…let me<br>…пусти';document.body.appendChild(wh);
+function cageWatch(now){const n=wins.children.length,on=(n>=4||(E>.25&&n>0))&&!cleaning&&now>=saveUntil&&heroMode!=='demon';revive=on?Math.min(.6,revive+.02):Math.max(0,revive-.05);
+ $('#cage').classList.toggle('call',on);wh.hidden=!on;if(!on)return;const r=$('#cage').getBoundingClientRect(),vis=r.width&&r.bottom>60&&r.top<innerHeight-20;
+ wh.style.left=(vis?r.right-90:innerWidth-90)+'px';wh.style.top=(vis?r.bottom-46:innerHeight-56)+'px';wh.classList.toggle('beat',(now/1000%4)<.5)}
+wh.onclick=()=>{if(cleaning)return;cleaning=true;wh.hidden=true;savedE=E;document.documentElement.classList.add('demon');const all=[...wins.children].reverse();
+ all.forEach((w,n)=>setTimeout(()=>{const r=w.getBoundingClientRect();if(flashOK())burst(r.left+r.width/2,r.top+r.height/2,70,['#7B4DFF','#9D7BFF','#2C2560','#8FD9A8']);w.remove()},TICK*3*(n+1)));
+ stop();restoreAll();setTimeout(()=>{document.documentElement.classList.remove('demon');cleaning=false;saveUntil=performance.now()+18000;toast('…надолго не хватит · it won\'t last')},TICK*3*(all.length+2));
+ // it comes back
+ setTimeout(()=>{if(!desk||banished)return;saveUntil=0;E=Math.max(E,savedE*.7);for(let n=0;n<3;n++)setTimeout(()=>spawn(pick(IT),true,null),n*TICK*4);looksDown()},TICK*3*(all.length+2)+18000)};
+// then the changeling hangs from the top of the screen, upside down, and looks at you
+function looksDown(){if(!bodyFrames.length)return;const k=VW<600?2:3,f=pick(bodyFrames),d=document.createElement('div');d.className='looks';const c=document.createElement('canvas');c.width=f.width;c.height=f.height;c.getContext('2d').drawImage(f,0,0);
+ c.style.width=f.width*k+'px';c.style.height=f.height*k+'px';d.appendChild(c);const p=document.createElement('p');p.textContent=pick(['жалко его? · pity?','боишься? · scared?','он слабый. · he\'s weak.','я вернусь. · i\'ll be back.']);d.appendChild(p);document.body.appendChild(d);
+ const H=f.height*k;let st=0;const steps=[-H*.6,-H*.25,-H*.06];const iv=setInterval(()=>{if(st<3)d.style.top=steps[st]+'px';else if(st===3+ (CALM?30:22))d.style.top=-H*.6+'px';else if(st>3+(CALM?31:23)){clearInterval(iv);d.remove()}st++},TICK*(CALM?2:1));d.style.top=-H+'px';setInf(INF+.05)}
+function purge(){const all=[...wins.children];all.forEach((w,n)=>setTimeout(()=>{const r=w.getBoundingClientRect();if(!CALM&&n%3===0)burst(r.left+r.width/2,r.top+r.height/2,60);w.remove()},n*TICK));
+ stop();toast('ОЧИСТКА · память занята');setInf(INF+.08)}
+function drag(w){const h=w.querySelector('.wt');let sx,sy,ox,oy,on=false;
+ h.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;on=true;h.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;ox=w.offsetLeft;oy=w.offsetTop});
+ h.addEventListener('pointermove',e=>{if(!on)return;w.style.left=Math.round((ox+e.clientX-sx)/4)*4+'px';w.style.top=Math.max(56,Math.round((oy+e.clientY-sy)/4)*4)+'px'});
+ h.addEventListener('pointerup',()=>on=false)}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&(wins.children.length||E>0)){[...wins.children].forEach(w=>close(w,true));stop();restoreAll();E=0;saveUntil=0;closes=0;toast('тихо · всё закрыто')}});
+/* ---------- the page gets eaten while copies live: black spreads, tiles die, text turns to chant ---------- */
+let E=0;const EC=8,eaten=new Map(),eatOrder=[];const eatC=document.createElement('canvas');eatC.id='eat';eatC.setAttribute('aria-hidden','true');document.body.appendChild(eatC);const ectx=eatC.getContext('2d');
+function eatSize(){eatC.width=innerWidth;eatC.height=innerHeight;ectx.fillStyle='#06060C';for(const [k,v] of eaten){const [cx,cy]=k.split(',').map(Number);ectx.fillStyle=v;ectx.fillRect(cx*EC,cy*EC,EC,EC)}}
+eatSize();addEventListener('resize',eatSize);
+function eatCell(cx,cy){const k=cx+','+cy;if(eaten.has(k)||cx<0||cy<0||cx*EC>innerWidth||cy*EC>innerHeight)return;const col=chance(.12)?'#4C0D1C':chance(.08)?'#170B0F':'#06060C';eaten.set(k,col);eatOrder.push(k);ectx.fillStyle=col;ectx.fillRect(cx*EC,cy*EC,EC,EC)}
+function eatTick(now){if(cleaning||now<saveUntil||!desk)return;const cs=$$('.win.copy');if(cs.length)E=Math.min(1,E+.0007*Math.min(cs.length,8)*(CALM?.6:1));if(E<=0)return;
+ const max=E*.75*(innerWidth/EC)*(innerHeight/EC);let n=Math.ceil(E*E*90)+2;
+ while(n-->0&&eaten.size<max){if(eatOrder.length&&chance(.85)){const [cx,cy]=pick(eatOrder.slice(-400)).split(',').map(Number),d=pick(DIRS);eatCell(cx+d[0],cy+d[1])}
+  else if(cs.length){const r=pick(cs).getBoundingClientRect(),side=ri(0,3),px=side<2?rnd(r.left,r.right):(side===2?r.left:r.right),py=side>=2?rnd(r.top,r.bottom):(side===0?r.top:r.bottom);eatCell(px/EC|0,py/EC|0)}}
+ if(chance(E*.045)){const t=$$('.cell:not(.gone)').filter(e=>{const b=e.getBoundingClientRect();return b.top<innerHeight&&b.bottom>0});if(t.length){const c=pick(t);c.classList.add('gone');const b=c.querySelector('b');b.dataset.o=b.textContent;b.textContent=pick(WORDS).toUpperCase();b.classList.add('chant')}}
+ if(chance(E*.06)){const t=$$('[data-t]:not([data-eaten])');if(t.length){const el=pick(t),te=T[el.dataset.t];el.dataset.eaten=1;el.classList.add('chant');forge(el,el.textContent,te.ch||pick(CHANT))}}
+ if(chance(E*.05)){const t=$$('.row .nm:not([data-o]),.cols p:not([data-o]),.tagl:not([data-o])');if(t.length){const el=pick(t);el.dataset.o=el.innerHTML;el.classList.add('chant');forge(el,el.textContent,pick(CHANT))}}}
+function restoreAll(){const order=eatOrder.splice(0).reverse(),chunk=Math.max(1,Math.ceil(order.length/8));let i=0;
+ const iv=setInterval(()=>{for(const k of order.slice(i,i+chunk)){const [cx,cy]=k.split(',').map(Number);ectx.clearRect(cx*EC,cy*EC,EC,EC);eaten.delete(k)}i+=chunk;if(i>=order.length){clearInterval(iv);eaten.clear();ectx.clearRect(0,0,eatC.width,eatC.height)}},TICK);
+ $$('.cell.gone').forEach(c=>{c.classList.remove('gone');const b=c.querySelector('b');if(b.dataset.o){b.textContent=b.dataset.o;delete b.dataset.o}b.classList.remove('chant')});
+ $$('[data-eaten]').forEach(el=>{if(el._iv){clearInterval(el._iv);el._iv=null}delete el.dataset.eaten;delete el.dataset.busy;el.classList.remove('chant');setText(el,'en')});
+ $$('[data-o]').forEach(el=>{if(el._iv){clearInterval(el._iv);el._iv=null}el.innerHTML=el.dataset.o;delete el.dataset.o;el.classList.remove('chant')});E=0}
+function toast(t){slabs.push({x:ri(20,Math.max(30,VW-360)),y:ri(80,VH-80),w:Math.min(340,VW-40),h:34,life:CALM?24:ri(10,16),txt:t,ch:true})}
 
-/* ---------- the clock: everything snaps on 12 fps ticks ---------- */
-let lastT=0,nextGlitch=performance.now()+4000,idleBeat=performance.now()+800;
-function master(now){if(now-lastT>=TICK){lastT=now;if(!RM){fieldTick();fxTick()}
-  if(!RM&&now>nextGlitch){nextGlitch=now+(bus.audio?rnd(2500,6000):rnd(5000,11000));const dm=heroMode==='demon',r=Math.random();
-   if(dm){if(r<.4)corrupt(pick($$('h2.t')))}else if(r<.36)spawnArm();else if(r<.6)slabStorm();else if(r<.86)corrupt(pick($$('h2.t').filter(e=>{const b=e.getBoundingClientRect();return b.top<VH&&b.bottom>0}))||$('h1'));else shiftPage()}
-  if(!bus.audio&&now>idleBeat){idleBeat=now+rnd(700,1500);hop=1}}
- requestAnimationFrame(master)}
-bus.on(s=>{hop=s>.8?2:1;if(heroCur&&heroCur.fx.m==='none'&&s>.85&&chance(.5)){heroCur.fx={m:'split',k:0,dx:pick([3,4,6])};let k=0;const iv=setInterval(()=>{if(heroCur.fx.m!=='split'){clearInterval(iv);return}heroCur.fx.k=++k;if(k>2){clearInterval(iv);heroCur.fx={m:'none'}}},TICK)}
- if(s>.95&&chance(.35))shiftPage();if(s>.9&&chance(.12))slabStorm(1)});
-requestAnimationFrame(master);
-
-/* ---------- nav eye (ВЗГЛЯД) and signature ---------- */
-const eyeI=$('#eye i');addEventListener('pointermove',e=>{const r=$('#eye').getBoundingClientRect();const dx=e.clientX-(r.left+r.width/2);eyeI.style.left=(13+Math.max(-9,Math.min(9,Math.round(dx/60))))+'px'},{passive:true});
-function signature(){const el=$('#sig');forge(el,'ДЕМОН & ПОДМЕНЫШ','ПОДМЕНЫШ ⇢ НЕ ОН',()=>{el.innerHTML='ПОДМЕНЫ<span class="w">Щ</span>'})}
-
-/* ---------- ticker ---------- */
-const words=['НЕ ОН','ГОЛОД','ДЕТОНАЦИЯ','ДУША ВОН','ПРИМАНКА','ПОДДЕЛКА ×1.30','ПАСТЬ','СБОРКА','ШУМ','СКАН'];
-$('#tick').innerHTML=(words.map(w=>w).join('<em>✕</em>')+'<em>✕</em>').repeat(4);
-
-/* ---------- gateway (ДОСМОТР) ---------- */
-const gate=$('#gate');
-let entering=false;function enter(){if(!gate.classList.contains('on')||entering)return;entering=true;store.set('shum-in','1');$('#gateLog').innerHTML='&gt; <b>ПРОХОДИ</b>';
- const r=$('#enter').getBoundingClientRect();if(!RM)burst(r.left+r.width/2,r.top+r.height/2,200);
- let k=0;const iv=setInterval(()=>{k++;gate.classList.toggle('cut1',k===1);gate.classList.toggle('cut2',k===2);if(k>=3){clearInterval(iv);gate.classList.remove('on','cut1','cut2');document.body.classList.remove('gated');signature()}},TICK*1.5)}
-async function initGate(){const skip=store.get('shum-in')||location.hash;if(skip){signature();return}
- gate.classList.add('on');document.body.classList.add('gated');$('#enter').focus();
- $('#enter').onclick=enter;addEventListener('keydown',e=>{if(gate.classList.contains('on')&&(e.key==='Escape'||e.key==='Enter'))enter()});
- const log=$('#gateLog'),lines=['&gt; сканирую гостя_','&gt; сканирую гостя ▮▮▯▯','&gt; тело: <b>НЕ ОН</b>','&gt; ДОСМОТР · проходи'];let li=0;const lv=setInterval(()=>{if(!gate.classList.contains('on')){clearInterval(lv);return}log.innerHTML=lines[li=Math.min(lines.length-1,li+1)]},900);
- const cv=$('#gateCv');try{const g=await loadGIF('hero-podmenysh');const s=new Sprite(cv,g);s.bgTo=[0x0A,0x04,0x06];cv.width=g.w*2;cv.height=g.h*2;s.fx={m:'reveal',y:RM?g.h+10:0};s.glyph=[];
-  let hold=0;(function loop(now){if(!gate.classList.contains('on'))return;s.draw(now);requestAnimationFrame(loop)})(performance.now());
-  const iv=setInterval(()=>{if(!gate.classList.contains('on')){clearInterval(iv);return}if(s.fx.y<g.h+8)s.fx.y+=ri(4,10);else if(++hold>30){hold=0;s.fx.y=0}},TICK)}catch(e){cv.hidden=true}}
-
-/* ---------- gallery (carousels) + lightbox ---------- */
-const gal=$('#gal');
-GROUPS.forEach(([g,ns])=>{const w=document.createElement('div');w.className='gg';w.innerHTML=`<div class="gg-h"><h3>${g}</h3><span>${String(ns.length).padStart(2,'0')} gif</span></div><div class="row"></div>`;
- ns.forEach(n=>{const b=document.createElement('button');const [ru,ro,tx]=SC[n];b.setAttribute('aria-label',`${ru}: ${tx}`);
-  b.innerHTML=`<div class="st"><img class="px" loading="lazy" src="${gif(n)}" alt=""></div><div class="c1"><span>${ru}</span><i>${ro}</i></div><div class="c2">${tx}</div>`;
-  b.onclick=()=>openLb(n);w.querySelector('.row').appendChild(b)});gal.appendChild(w)});
-const lb=$('#lb');let lbFrom=null;
-function openLb(n){lbFrom=document.activeElement;const [ru,ro,tx]=SC[n];$('#lb-i').src=gif(n);$('#lb-i').alt=ru;$('#lb-p').innerHTML=`<b>${ru}</b> <span class="rom">${ro}</span><br>${tx}`;lb.classList.add('on');$('#lb-x').focus()}
-function closeLb(){lb.classList.remove('on');lbFrom&&lbFrom.focus()}
-$('#lb-x').onclick=closeLb;lb.onclick=e=>{if(e.target===lb)closeLb()};addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))closeLb()});
-
-/* ---------- words: hover forges Cyrillic into Latin ---------- */
-$('#gloss').innerHTML=GLOSS.map(([a,b,c])=>`<div class="wd"><b data-ru="${a}" data-ro="${b}">${a}</b><i>${b}</i><span class="dots"></span><span>${c}</span></div>`).join('');
-$$('#gloss b').forEach(el=>{el.onmouseenter=()=>{if(!el.dataset.f){el.dataset.f=1;forge(el,el.dataset.ru,el.dataset.ro.toUpperCase(),()=>setTimeout(()=>{el.textContent=el.dataset.ru;delete el.dataset.f},900))}}});
-
-/* ---------- genre player: gapless loops, kicks found in the audio, fired 60 ms early ---------- */
-let ac=null,src=null,an=null,cur=0,playing=false,t0=0,lastPos=0;const cache={},onsets={};
-const useOpus=(()=>{const a=document.createElement('audio');return !!a.canPlayType('audio/ogg; codecs=opus')})();
-const gm=$('#g-m');for(let i=0;i<20;i++)gm.appendChild(document.createElement('i'));
+/* ---------- sound: gapless loops, kicks found in the audio, fired 60 ms early ---------- */
+let ac=null,src=null,an=null,playing=false,t0=0,lastPos=0,curPart=0,curPlayerWin=null;const cache={},onsets={};
 function findKicks(b){const x=b.getChannelData(0),sr=b.sampleRate,a=1-Math.exp(-2*Math.PI*130/sr),hopN=512;let lp=0;const e=[];
  for(let i=0;i<x.length;i+=hopN){let s=0;for(let j=i;j<Math.min(x.length,i+hopN);j++){lp+=a*(x[j]-lp);s+=Math.abs(lp)}e.push(s/hopN)}
  const mx=Math.max(...e)||1,out=[];let last=-1e9;
  for(let i=8;i<e.length;i++){let m=0;for(let k=i-8;k<i;k++)m+=e[k];m/=8;const t=i*hopN/sr;if(e[i]>m*1.5&&e[i]>mx*.22&&t-last>.16){out.push([t,Math.min(1,e[i]/mx)]);last=t}}
  return out}
 async function buf(i){const key=PARTS[i].f;if(cache[key])return cache[key];ac=ac||new (window.AudioContext||window.webkitAudioContext)();
- const get=async ext=>{const r=await fetch(`assets/loops/${key}.${ext}`);return ac.decodeAudioData(await r.arrayBuffer())};
- try{cache[key]=await get(useOpus?'opus':'mp3')}catch(e){cache[key]=await get('mp3')}onsets[key]=findKicks(cache[key]);return cache[key]}
-function stop(){if(src){try{src.stop()}catch(e){}src=null}playing=false;bus.audio=false;$('#g-play').textContent='▶ петля';[...gm.children].forEach(c=>c.classList.remove('on'));
- if(heroMode==='demon'&&!demonTimer)toPod();if(heroMode==='podmenysh')setState('СМОТРИТ')}
-async function play(){const v=document.querySelector('video');if(v&&!v.paused)v.pause();
- const b=await buf(cur);if(ac.state==='suspended')await ac.resume();if(src){try{src.stop()}catch(e){}}
- an=an||ac.createAnalyser();an.fftSize=512;an.connect(ac.destination);src=ac.createBufferSource();src.buffer=b;src.loop=true;src.connect(an);t0=ac.currentTime+.05;src.start(t0);lastPos=-0.06;
- playing=true;bus.audio=true;$('#g-play').textContent='■ стоп';const p=PARTS[cur];
- clearTimeout(demonTimer);demonTimer=null;
- if(p.calm){setTimeout(()=>{if(playing&&PARTS[cur].calm)toDemon(p.f==='08-outro'?'ГНИЛЬ':'тихо · он ушёл')},1500)}else{toPod();setState('ЖРЁТ')}
- loop()}
+ const r=await fetch(`assets/loops/${key}.mp3`);cache[key]=await ac.decodeAudioData(await r.arrayBuffer());onsets[key]=findKicks(cache[key]);return cache[key]}
+function stop(){if(src){try{src.stop()}catch(e){}src=null}playing=false;bus.audio=false;if(curPlayerWin){const b=curPlayerWin.querySelector('[data-play]');if(b)b.textContent='▶ петля';curPlayerWin.querySelectorAll('.meter u').forEach(u=>u.classList.remove('on'))}curPlayerWin=null;if(heroMode==='demon'&&!banished)toPod()}
+async function player(i,w){if(playing&&curPlayerWin===w){stop();return}stop();curPart=i;curPlayerWin=w;const b=await buf(i);if(ac.state==='suspended')await ac.resume();
+ an=an||ac.createAnalyser();an.fftSize=512;an.connect(ac.destination);src=ac.createBufferSource();src.buffer=b;src.loop=true;src.connect(an);t0=ac.currentTime+.05;src.start(t0);lastPos=-.06;
+ playing=true;bus.audio=true;w.querySelector('[data-play]').textContent='■ стоп';const p=PARTS[i];
+ if(p.calm)setTimeout(()=>{if(playing&&PARTS[curPart].calm)toDemon()},1500);else{toPod();setInf(INF+.05)}loop()}
 function loop(){if(!playing)return;const d=new Uint8Array(an.fftSize);an.getByteTimeDomainData(d);let m=0;for(const x of d)m=Math.max(m,Math.abs(x-128));
- const lv=Math.min(1,m/128*1.5);bus.level=lv;[...gm.children].forEach((c,i)=>c.classList.toggle('on',i<Math.round(lv*20)));
- const p=PARTS[cur],b=cache[p.f],ks=onsets[p.f]||[];if(b){const dur=b.duration,pos=((ac.currentTime-t0)%dur+dur)%dur,LEAD=.06;
-  let A0=lastPos+LEAD,A1=pos+LEAD;if(pos<lastPos)A1+=dur;
-  for(const [t,k] of ks){if((t>A0&&t<=A1)||(t+dur>A0&&t+dur<=A1)){bus.kick(k);feed(p.feed*k)}}
-  lastPos=pos}
+ const lv=Math.min(1,m/128*1.5);if(curPlayerWin)[...curPlayerWin.querySelectorAll('.meter u')].forEach((c,i)=>c.classList.toggle('on',i<Math.round(lv*20)));
+ const p=PARTS[curPart],b=cache[p.f],ks=onsets[p.f]||[];if(b){const dur=b.duration,pos=((ac.currentTime-t0)%dur+dur)%dur,LEAD=.06;let A0=lastPos+LEAD,A1=pos+LEAD;if(pos<lastPos)A1+=dur;
+  for(const [t,k] of ks){if((t>A0&&t<=A1)||(t+dur>A0&&t+dur<=A1))bus.kick(k)}lastPos=pos}
  requestAnimationFrame(loop)}
-$('#g-play').onclick=()=>playing?stop():play();
-function show(i){cur=i;const p=PARTS[i];$$('.tile').forEach((t,k)=>{t.classList.toggle('on',k===i);t.setAttribute('aria-selected',k===i)});
- $('#g-t').innerHTML=`${p.t} <span class="rom">${p.r}</span>`;$('#g-who').textContent=`${p.g} · ${p.who}`;$('#g-p').textContent=p.p;
- $('#g-sc').innerHTML=p.sc.map(n=>`<figure><img class="px" loading="lazy" src="${gif(n)}" alt="${SC[n][0]}"><figcaption>${SC[n][0]}</figcaption></figure>`).join('');
- if(playing)play()}
-const tabs=$('#tabs');PARTS.forEach((p,i)=>{const b=document.createElement('button');b.className='tile';b.setAttribute('role','tab');b.setAttribute('aria-label',`${p.t}, ${p.r}: ${p.b[0]}`);
- b.innerHTML=`<img class="px" loading="lazy" src="${gif(p.img)}" alt=""><span class="badge ${p.b[1]}">${p.b[0]}</span><span class="n">${String(i+1).padStart(2,'0')}</span><span class="lab"><small>${p.r}</small><b>${p.t}</b></span>`;
- b.onclick=()=>show(i);tabs.appendChild(b)});
-show(0);
-document.querySelector('video').addEventListener('play',()=>{if(playing)stop()});
 
-/* ---------- footer doodle wall (original pixel motifs, the shirtz idea in its own grammar) ---------- */
-(function doodle(){const M={head:['1.......1','11.....11','.1111111.','.1111111.','.11...11.','.1111111.','..1...1..'],eye:['.11111.','1111111','111.111','1111111','.11111.'],
- heart:['11.11','11111','1.111','.111.','..1..'],star:['..1..','..1..','11111','..1..','..1..'],drop:['.1.','.1.','111','111','.1.'],x:['1...1','.1.1.','..1..','.1.1.','1...1'],
- claw:['1.1.1','1.1.1','11111','.111.','..1..']};
+/* ---------- the field: pixels in snaps, white noise, worms, rain, stamps of its body ---------- */
+const field=$('#field'),fctx=field.getContext('2d'),fxc=$('#fx'),xctx=fxc.getContext('2d'),arc=$('#arms'),actx=arc.getContext('2d');
+let VW=0,VH=0,CELL=4;
+function resize(){VW=innerWidth;VH=innerHeight;CELL=VW<600?3:4;[field,fxc,arc].forEach(c=>{c.width=VW;c.height=VH})}
+resize();addEventListener('resize',()=>{resize();seed()});
+const COL={dust:['#4C0D1C','#4C0D1C','#5E1020','#881B22','#881B22','#C81E3F','#FF2244','#F2DCE0'],demon:['#2C2560','#3B3373','#4A3C8F','#7B4DFF','#9D7BFF','#8FD9A8']};
+let P=[],worms=[],rain=[],drips=[],stamps=[],T0=0,hop=0,mouse={x:-999,y:-999,vx:0,vy:0,t:0};
+function seed(){const gw=VW/CELL,gh=VH/CELL,n=Math.round(VW*VH/(VW<600?9000:7000));P=[];
+ for(let i=0;i<n;i++)P.push({x:ri(0,gw),y:ri(0,gh*1.6),k:chance(.28)?'drift':'dust',c:Math.random(),s:chance(.12)?2:1,trail:[]});
+ worms=[];for(let i=0;i<(VW<600?2:4);i++){const x=ri(0,gw),y=ri(0,gh);worms.push({x,y,d:ri(0,3),body:Array.from({length:ri(6,14)},()=>[x,y])})}}
+seed();
+addEventListener('pointermove',e=>{const now=performance.now(),dt=Math.max(16,now-mouse.t);mouse.vx=(e.clientX-mouse.x)/dt;mouse.vy=(e.clientY-mouse.y)/dt;mouse.x=e.clientX;mouse.y=e.clientY;mouse.t=now},{passive:true});
+// white noise (awge's idea without the TV): a small grain field scaled up, re-rolled each tick, louder as the infection grows
+const nz=document.createElement('canvas');nz.width=160;nz.height=100;const nctx=nz.getContext('2d');let nzImg=nctx.createImageData(160,100);
+function noise(){const d=nzImg.data;for(let i=0;i<d.length;i+=4){const v=Math.random();const r=v>.985;d[i]=r?255:Math.round(v*120+40);d[i+1]=r?34:Math.round(v*60+20);d[i+2]=r?68:Math.round(v*70+25);d[i+3]=255}nctx.putImageData(nzImg,0,0)}
+noise();
+const DIRS=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
+function fieldTick(){const gw=Math.ceil(VW/CELL),gh=Math.ceil(VH/CELL),dm=document.documentElement.classList.contains('demon'),pal=dm?COL.demon:COL.dust;T0++;
+ const ax=(mouse.x+mouse.vx*160)/CELL,ay=(mouse.y+mouse.vy*160)/CELL,h=hop,sy=(scrollY*.22/CELL)|0;hop=0;
+ fctx.clearRect(0,0,VW,VH);
+ if(!dm){if(!CALM&&T0%2===0)noise();fctx.globalAlpha=.035+INF*.06;fctx.imageSmoothingEnabled=false;fctx.drawImage(nz,0,0,VW,VH);fctx.globalAlpha=1}
+ for(const p of P){
+  if(p.k==='dust'){if(chance(dm?.18:.38))p.y-=1;if(chance(.12))p.x+=chance(.5)?1:-1;if(h)p.y-=ri(1,1+h)}
+  else{const a=Math.sin(p.x*.045+T0*.021)*2.1+Math.cos(p.y*.038-T0*.017)*2.1;const d=DIRS[((Math.round(a/(Math.PI/4))%8)+8)%8];
+   p.trail.unshift([p.x,p.y]);if(p.trail.length>3)p.trail.pop();if(chance(dm?.3:.55)){p.x+=d[0]*(1+h);p.y+=d[1]*(1+h)}}
+  const py=((p.y-sy)%(gh*1.6)+gh*1.6)%(gh*1.6);
+  const dx=p.x-ax,dy=py-ay;if(dx*dx+dy*dy<64){p.x+=Math.sign(dx||1)*2;p.y+=Math.sign(dy||1)*2}
+  if(p.x<0)p.x+=gw;if(p.x>gw)p.x-=gw;if(p.y<-gh*.3)p.y+=gh*1.6;
+  if(py>gh)continue;const ci=Math.min(pal.length-1,Math.floor(p.c*pal.length));
+  if(p.k==='drift'){fctx.fillStyle=pal[0];p.trail.forEach(([tx,ty])=>{const tyy=((ty-sy)%(gh*1.6)+gh*1.6)%(gh*1.6);fctx.fillRect(tx*CELL,tyy*CELL,CELL,CELL)})}
+  fctx.fillStyle=(ci===pal.length-1&&chance(.04))?'#FF2244':pal[ci];fctx.fillRect(p.x*CELL,py*CELL,CELL*p.s,CELL*p.s)}
+ if(!dm){for(const w of worms){const steps=1+(h?2:0);for(let s=0;s<steps;s++){if(chance(.16))w.d=(w.d+(chance(.5)?1:3))%4;const d=[[1,0],[0,1],[-1,0],[0,-1]][w.d];
+    w.x=(w.x+d[0]+gw)%gw;w.y=(w.y+d[1]+gh)%gh;w.body.unshift([w.x,w.y]);w.body.pop()}
+   w.body.forEach(([x,y],n)=>{fctx.fillStyle=n===0?'#FF2244':n<3?'#881B22':'#4C0D1C';fctx.fillRect(x*CELL,y*CELL,CELL,CELL)})}
+  if(chance(bus.audio?.25:.04+INF*.08))rain.push({x:ri(0,gw),y:-3,v:ri(3,5)});
+  rain=rain.filter(r=>{if(!h)r.y+=r.v;fctx.fillStyle='#4C0D1C';fctx.fillRect(r.x*CELL,(r.y-3)*CELL,CELL,CELL*3);fctx.fillStyle='#FF2244';fctx.fillRect(r.x*CELL,r.y*CELL,CELL,CELL);return r.y<gh+4})}}
+
+/* ---------- fx: cables that grab, blood that drips, slabs, bursts, stamps ---------- */
+let arms=[],slabs=[],bursts=[];const A=8;
+function spawnArm(){const side=ri(0,3),gw=Math.ceil(VW/A),gh=Math.ceil(VH/A);let tx,ty,el=null;
+ const els=[...$$('.win'),...$$('.cell'),$('#stage')].filter(e=>{const r=e.getBoundingClientRect();return r.bottom>60&&r.top<VH-20&&r.width>0});
+ if(els.length&&chance(.85)){el=pick(els);const r=el.getBoundingClientRect();tx=(side===0?r.left:side===1?r.right:rnd(r.left,r.right))/A|0;ty=(side===2?r.top:side===3?r.bottom:rnd(r.top,r.bottom))/A|0}
+ else{tx=mouse.x>0?mouse.x/A|0:ri(8,gw-8);ty=mouse.y>0?mouse.y/A|0:ri(8,gh-8)}
+ const start=side===0?[-1,ri(2,gh-2)]:side===1?[gw,ri(2,gh-2)]:side===2?[ri(2,gw-2),-1]:[ri(2,gw-2),gh];
+ const path=[start];let [x,y]=start,guard=0;while((x!==tx||y!==ty)&&guard++<500){const dx=tx-x,dy=ty-y;
+  if(chance(.14)){if(Math.abs(dx)>Math.abs(dy))y+=chance(.5)?1:-1;else x+=chance(.5)?1:-1}else if(Math.random()<Math.abs(dx)/(Math.abs(dx)+Math.abs(dy)))x+=Math.sign(dx);else y+=Math.sign(dy);path.push([x,y])}
+ arms.push({path,n:1,hold:ri(10,22),phase:'grow',el,out:chance(.5)?'cut':'back'})}
+function drip(){return;}
+function dripOld(x,y,n){for(let k=0;k<n;k++)drips.push({x:Math.round((x+ri(-30,30))/4)*4,y:Math.round(y/4)*4,len:0,max:ri(6,26),w:pick([4,4,8]),life:ri(60,140)})}
+function burst(x,y,n=150,cols){const b={k:0,p:[]};for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=rnd(6,30);b.p.push({x,y,ox:x+ri(-30,30),oy:y+ri(-30,30),vx:Math.round(Math.cos(a)*v),vy:Math.round(Math.sin(a)*v),s:pick([4,4,6,8]),c:pick(cols||['#FF2244','#881B22','#881B22','#06060C','#4C0D1C','#C81E3F'])})}bursts.push(b)}
+function slabStorm(n=ri(1,3)){if(!flashOK())return;for(let i=0;i<n;i++){const w=ri(60,Math.min(380,VW*.45)),h=pick([6,10,18,34]);slabs.push({x:ri(0,VW-w),y:ri(60,VH-h),w,h,life:ri(2,4),txt:h>30&&chance(.6)?pick(['НЕ ОН','0xДЕМ0Н','ПРОПУСК','▚▚ 4F 4E','ЗАНЯТО']):''})}}
+// stamps: frames of its real body, dropped around the screen for a few ticks. it's everywhere and never moving smoothly.
+let bodyFrames=[];
+function stampRun(){if(!bodyFrames.length)return;const n=CALM?1:ri(1,2+Math.round(INF*4+E*6)),x0=ri(0,VW-120),y0=ri(80,VH-140),s=VW<600?1:pick([1,1,2]);
+ for(let k=0;k<n;k++)stamps.push({f:pick(bodyFrames),x:x0+k*ri(40,90)*(chance(.5)?1:-1),y:y0+ri(-20,20),s,life:CALM?18:ri(2,4)+k,delay:k*2})}
+function fxTick(){xctx.clearRect(0,0,VW,VH);actx.clearRect(0,0,VW,VH);const dm=document.documentElement.classList.contains('demon'),edge=dm?'#9D7BFF':'#FF2244';
+ arms=arms.filter(a=>{if(a.phase==='grow'){a.n=Math.min(a.path.length,a.n+Math.max(ri(3,5),Math.ceil(a.path.length/ri(9,13))));if(a.n===a.path.length){a.phase='hold';if(a.el){a.el.classList.add('grab');if(!dm&&!CALM&&chance(.5)){const r=a.el.getBoundingClientRect();drip(r.left+rnd(.2,.8)*r.width,r.bottom,1)}}}}
+  else if(a.phase==='hold'){if(--a.hold<=0){a.phase=a.out;if(a.el)a.el.classList.remove('grab')}}
+  else if(a.phase==='back'){a.n-=ri(4,7);if(a.n<=0)return false}else if(a.phase==='cut')return false;
+  const B=A*2,TP=9,sz=i=>{const t=a.n-1-i;return t>=TP?B:Math.max(6,Math.round(6+t*(B-6)/TP))},jit=a.phase==='hold'?a.path.map(()=>chance(.12)?ri(-2,2):0):null;
+  actx.fillStyle=edge;for(let i=0;i<a.n;i++){const [x,y]=a.path[i],s=sz(i),o=(B-s)/2;actx.fillRect(x*A+o-2+(jit?jit[i]:0),y*A+o-2,s+4,s+4)}
+  actx.fillStyle='#06060C';for(let i=0;i<a.n;i++){const [x,y]=a.path[i],s=sz(i),o=(B-s)/2;actx.fillRect(x*A+o+(jit?jit[i]:0),y*A+o,s,s)}
+  actx.fillStyle='#881B22';for(let i=5;i<a.n-TP;i+=6){const [x,y]=a.path[i];actx.fillRect(x*A+4,y*A+4,B-8,4)}
+  if(a.phase==='hold'||(a.phase==='grow'&&a.n>=a.path.length-1)){const [x,y]=a.path[a.n-1];actx.fillStyle=edge;actx.fillRect(x*A+5,y*A+5,6,6);if(chance(.5))for(let k=0;k<2;k++)actx.fillRect(x*A+ri(-14,22),y*A+ri(-14,22),4,4)}
+  return true});
+ drips=drips.filter(d=>{if(d.len<d.max&&chance(.5))d.len++;d.life--;xctx.fillStyle='#4C0D1C';xctx.fillRect(d.x,d.y,d.w,d.len*4);xctx.fillStyle=dm?'#4A3C8F':'#881B22';xctx.fillRect(d.x,d.y,d.w,Math.max(0,d.len*4-4));if(d.len>=d.max-1){xctx.fillStyle='#881B22';xctx.fillRect(d.x-2,d.y+d.len*4,d.w+4,4)}return d.life>0});
+ stamps=stamps.filter(s=>{if(s.delay>0){s.delay--;return true}xctx.imageSmoothingEnabled=false;xctx.drawImage(s.f,s.x,s.y,s.f.width*s.s*.5,s.f.height*s.s*.5);return --s.life>0});
+ slabs=slabs.filter(s=>{xctx.fillStyle='#06060C';xctx.fillRect(s.x,s.y,s.w,s.h);xctx.fillStyle=edge;xctx.fillRect(s.x,s.y,s.w,2);if(s.h>14)xctx.fillRect(s.x,s.y+s.h-2,s.w,2);xctx.fillRect(s.x,s.y,2,s.h);
+  if(s.txt){xctx.font=s.ch?'italic 16px "Old Standard TT",serif':'700 12px "JetBrains Mono",monospace';xctx.fillStyle=s.ch?'#F2DCE0':edge;xctx.fillText(s.txt,s.x+12,s.y+s.h/2+5,s.w-20)}return --s.life>0});
+ bursts=bursts.filter(b=>{b.k++;for(const q of b.p){if(b.k<9){q.x+=q.vx;q.y+=q.vy;if(b.k===8&&chance(.05))drip(q.x,q.y,1)}else if(b.k>12){q.x+=Math.round((q.ox-q.x)*.35);q.y+=Math.round((q.oy-q.y)*.35)}xctx.fillStyle=q.c;xctx.fillRect(q.x,q.y,q.s,q.s)}return b.k<22})}
+function shiftPage(){if(!flashOK())return;const m=$('main');m.style.translate=`${pick([-7,5,9])}px 0`;m.style.filter='drop-shadow(-5px 0 rgba(255,34,68,.6))';setTimeout(()=>{m.style.translate='';m.style.filter=''},TICK*ri(1,2))}
+function corrupt(el){if(!el||el._iv||el.dataset.busy)return;el.dataset.busy=1;const html=el.innerHTML,txt=el.textContent;let k=0;
+ const iv=setInterval(()=>{el.textContent=[...txt].map(c=>c===' '?' ':chance(.55)?pick(GLY):c).join('');if(++k>=ri(2,4)){clearInterval(iv);el.innerHTML=html;delete el.dataset.busy}},TICK)}
+
+/* ---------- the stage: the soul leaves, the scan shows code instead of a body ---------- */
+let hero=null,heroMode='podmenysh',banished=false;
+function setState(s){$('#stSt').textContent=s}
+function soulOut(){if(!hero||hero.fx.m!=='none'||heroMode!=='podmenysh')return;const s=hero;$('#stFx').textContent='> ДУША ВОН';
+ const path=[[0,0],[1,-1],[0,-2],[2,-4],[-1,-6],[3,-9],[1,-12],[4,-14],[2,-16]].map(([x,y])=>[x*3,y*3]);
+ s.fx={m:'soul',k:0,off:[0,0],lag:ri(200,700),back:ri(14,22),trail:[]};
+ const iv=setInterval(()=>{const f=s.fx;f.k++;if(f.k<4)f.off=[ri(-1,1)*2,0];
+  else if(f.k<f.back){const o=path[Math.min(path.length-1,f.k-4)];f.trail=[f.off,...f.trail].slice(0,3);f.off=[o[0]+(chance(.3)?ri(-3,3):0),o[1]];f.flick=!CALM&&chance(.15)}
+  else if(f.k<f.back+3){f.trail=[];f.off=[Math.round(f.off[0]*.4),Math.round(f.off[1]*.4)];f.flick=false}
+  else if(f.k===f.back+3){f.flash=flashOK()?1:0;f.off=[0,0];bus.kick(1)}
+  else{clearInterval(iv);s.fx={m:'none'};$('#stFx').textContent='> СБОРКА'}},TICK)}
+function scan(){if(!hero||hero.fx.m!=='none'||heroMode!=='podmenysh')return;const s=hero;$('#stFx').textContent='> СКАН · тела нет';s.fx={m:'scan',y:0};s.glyph=[];
+ let hold=0;const iv=setInterval(()=>{const f=s.fx;if(f.y<s.h+6){f.y+=ri(6,14)}else if(++hold>ri(10,16)){clearInterval(iv);s.fx={m:'none'};$('#stFx').textContent='> НЕ ОН · он был тут'}},TICK)}
+let heroDemon=null;
+function sizeHero(){const c=$('#heroCv'),st=$('#stage');c.width=st.clientWidth;c.height=st.clientHeight}
+addEventListener('resize',sizeHero);
+async function initHero(){sizeHero();try{const g=await loadGIF('hero-podmenysh');hero=new Sprite($('#heroCv'),g);hero.cur=hero;
+  bodyFrames=g.frames.filter((f,i)=>i%3===0).slice(0,12).map(f=>{const c=document.createElement('canvas');c.width=g.w;c.height=g.h;const x=c.getContext('2d'),im=x.createImageData(g.w,g.h);im.data.set(f.px);
+   for(let k=0;k<im.data.length;k+=4){const r=im.data[k],gg=im.data[k+1],b=im.data[k+2];if(Math.abs(r-0x2B)+Math.abs(gg-0x1C)+Math.abs(b-0x21)<22)im.data[k+3]=0}x.putImageData(im,0,0);return c});
+  heroDemon=new Sprite($('#heroCv'),await loadGIF('hero-demon'));
+  (function lp(now){(heroMode==='demon'?heroDemon:hero).draw(now);requestAnimationFrame(lp)})(performance.now());
+  let n=0;setInterval(()=>{if(heroMode!=='podmenysh'||bus.audio)return;(n++%2?soulOut:scan)()},7600)}catch(e){}}
+function toDemon(){if(heroMode==='demon')return;heroMode='demon';document.documentElement.classList.add('demon');setState('WAITING');$('#stFx').textContent='> he\'s back'}
+function toPod(){if(heroMode!=='demon')return;heroMode='podmenysh';document.documentElement.classList.remove('demon');const r=$('#stage').getBoundingClientRect();if(flashOK())burst(r.left+r.width/2,r.top+r.height/2,200);setState('WATCHING');$('#stFx').textContent='> ЗАРАЖЕНИЕ'}
+
+/* ---------- master clock: 12 fps for everything ---------- */
+let lastT=0,nextGlitch=0,nextStamp=0,idle=0;
+function master(now){if(now-lastT>=TICK*(CALM?2:1)){lastT=now;fieldTick();fxTick();
+  if(desk&&now>nextGlitch){nextGlitch=now+(CALM?rnd(7000,12000):(bus.audio?rnd(1400,3200):rnd(2000,4200)-INF*1200));const r=Math.random();
+   if(heroMode==='demon'){}else if(r<.3)spawnArm();else if(r<.42)slabStorm();else if(r<.62){const vis=$$('.cell b,.row .nm').filter(e=>{const b=e.getBoundingClientRect();return b.top<VH&&b.bottom>60&&b.width>0});for(let n=0;n<ri(1,3);n++)possessName(pick(vis))}else if(r<.9){const els=$$('[data-t]').filter(e=>{const b=e.getBoundingClientRect();return b.top<VH&&b.bottom>0&&b.width>0});if(els.length)possess(pick(els))}else shiftPage()}
+  if(desk&&now>nextStamp){nextStamp=now+(CALM?rnd(14000,22000):Math.max(900,rnd(9000,16000)-INF*4000-E*9000));if(heroMode!=='demon')stampRun()}
+  if(desk){cageWatch(now);eatTick(now);cageTick();if(INF>.3&&!cleaning&&heroMode!=='demon'&&now>nextSelf){if(nextSelf&&wins.children.length<CAP){const it=pick(IT);spawn(it,true,null);toast(pick(['сам открылся · it opened itself',pick(CHANT)]))}nextSelf=now+(CALM?rnd(50000,80000):rnd(22000,40000)-INF*10000)}
+   if(!CALM&&chance(.08)){const cs=$$('.win.copy');if(cs.length&&mouse.x>0){const w=pick(cs),r=w.getBoundingClientRect();w.style.left=(w.offsetLeft+Math.sign(mouse.x-r.left-r.width/2)*4)+'px';w.style.top=Math.max(56,w.offsetTop+Math.sign(mouse.y-r.top-20)*4)+'px'}}}
+  if(!bus.audio&&now>idle){idle=now+rnd(700,1500);hop=1}
+  if(desk&&!banished){const sp=Math.max(0,scrollY)/Math.max(1,document.documentElement.scrollHeight-innerHeight),tm=Math.min(.7,(now-deskT)/240000);setInf(Math.max(sp*.9,tm))}}
+ requestAnimationFrame(master)}
+bus.on(s=>{hop=s>.8?2:1;if(s>.95&&chance(.3))shiftPage();if(s>.9&&chance(.12))slabStorm(1);if(s>.92&&chance(.08))stampRun()});
+requestAnimationFrame(master);
+
+/* ---------- the eye: always on the cursor ---------- */
+const eyeI=$('#eye i');addEventListener('pointermove',e=>{const r=$('#eye').getBoundingClientRect();if(!r.width)return;const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,m=Math.min(1,d/300);
+ eyeI.style.left=(18+Math.round(dx/d*m*14))+'px';eyeI.style.top=(6+Math.round(dy/d*m*5))+'px'},{passive:true});
+setInterval(()=>{if(chance(.4)){$('#eye').classList.add('blink');setTimeout(()=>$('#eye').classList.remove('blink'),TICK*2)}},3200);
+
+/* ---------- 0 warning → 1 boot → 2 ДОСМОТР → desktop ---------- */
+let desk=false,deskT=0;
+const BOOT=[
+ [':: running early hook [udev]',''],[':: running hook [keymap]',''],[':: mounting \'/dev/sda2\' on real root',''],
+ ['Reached target Local File Systems.','ok'],['Started Journal Service.','ok'],['Mounted /home/guest.','ok'],['Started Network Manager.','ok'],
+ ['Started demon.service · it listens to your music.','ok'],['Failed to start demon.service.','no'],['         See \'journalctl -u demon\': body already in use.',''],
+ ['Started podmenysh.service.','ok'],['Reached target Graphical Interface.','ok'],
+ ['podmenysh took /dev/input/mouse0','tk'],['podmenysh took /dev/browser/tab0','tk'],['язык: english → русскій … 3%','tk'],
+ ['',''],['ШУМ Linux 6.∞-shum (tty1)',''],['',''],['guest login: ','cur']];
+function boot(done){const s=$('#boot'),log=$('#bootLog');s.classList.add('on');let i=0;log.innerHTML='';
+ const tag={ok:'[  <b>OK</b>  ] ',no:'[<b>FAILED</b>] ',tk:'[<b>ЗАНЯТО</b>] '};
+ const step=()=>{const [t,k]=BOOT[i];const line=document.createElement('div');line.className=k;line.innerHTML=(tag[k]||'')+t.replace(/</g,'&lt;')+(k==='cur'?'<span class="cur"></span>':'');log.appendChild(line);
+  i++;if(i<BOOT.length)setTimeout(step,k==='no'?520:k==='tk'?300:ri(90,200));else setTimeout(()=>{s.classList.remove('on');done()},700)};step()}
+// takeover: the screen fills with chant and Cyrillic in dark red, columns falling in snaps, black and red slabs cut it (≤3 flashes/s)
+function takeover(done){const c=$('#take'),x=c.getContext('2d');c.classList.add('on');c.style.display='block';c.width=innerWidth;c.height=innerHeight;
+ const fs=innerWidth<600?14:18,cols=Math.ceil(c.width/fs),rows=Math.ceil(c.height/fs),fill=new Array(cols).fill(0).map(()=>-ri(0,Math.round(rows*.35))),
+  src=(CHANT.join('')+'ПОДМЕНЫШНЕОНЗАНЯТОДУШАВОНГОЛОД').replace(/[ .,]/g,'');
+ x.fillStyle='#0A0406';x.fillRect(0,0,c.width,c.height);let k=0;const end=CALM?44:28,need=rows+4;
+ const iv=setInterval(()=>{k++;
+  for(let i=0;i<cols;i++){const n=Math.ceil(need/(end-4))+(CALM?0:ri(0,1));for(let j=0;j<n;j++){fill[i]++;const y=fill[i];if(y<1||y>rows)continue;const ch=src[(i*7+y*13+k)%src.length],old=chance(.55);
+    x.font=old?`italic ${fs}px "Old Standard TT",serif`:`700 ${fs-3}px "JetBrains Mono",monospace`;x.fillStyle=chance(.07)?'#FF2244':chance(.45)?'#881B22':'#4C0D1C';x.fillText(ch,i*fs+2,y*fs)}}
+  // tearing: a band of the screen slides sideways (never a full-screen flash)
+  if(!CALM&&k>6&&flashOK()){for(let n=0;n<ri(1,3);n++){const h=pick([fs,fs*2,fs*5]),y=ri(0,c.height-h),dx=pick([-60,-24,18,40,90]);x.drawImage(c,0,y,c.width,h,dx,y,c.width,h);if(chance(.4)){x.fillStyle='#06060C';x.fillRect(0,y+h-3,c.width,3)}}}
+  if(k>=end-2){x.fillStyle='rgba(10,4,6,.55)';x.fillRect(0,0,c.width,c.height)}
+  if(k>=end){clearInterval(iv);c.classList.remove('on');c.style.display='none';done()}},CALM?TICK*2:TICK)}
+function gateOn(){const g=$('#gate');g.classList.add('on');$('#enter').focus();
+ const log=$('#gateLog'),lines=['&gt; scanning guest_','&gt; scanning guest ▮▮▯▯','&gt; body: <b>НЕ ОН</b>','&gt; ДОСМОТР · проходи'];let li=0;const lv=setInterval(()=>{if(!g.classList.contains('on')){clearInterval(lv);return}log.innerHTML=lines[li=Math.min(lines.length-1,li+1)]},900);
+ loadGIF('hero-podmenysh').then(gg=>{const cv=$('#gateCv'),s=new Sprite(cv,gg);s.bgTo=[0x0A,0x04,0x06];cv.width=gg.w*2;cv.height=gg.h*2;s.fx={m:'reveal',y:0};s.glyph=[];let hold=0;
+  (function lp(now){if(!g.classList.contains('on'))return;s.draw(now);requestAnimationFrame(lp)})(performance.now());
+  const iv=setInterval(()=>{if(!g.classList.contains('on')){clearInterval(iv);return}if(s.fx.y<gg.h+8)s.fx.y+=ri(4,10);else if(++hold>30){hold=0;s.fx.y=0}},TICK)}).catch(()=>{$('#gateCv').hidden=true})
+ const go=()=>{if(!g.classList.contains('on'))return;log.innerHTML='&gt; <b>ПРОХОДИ</b>';const r=$('#enter').getBoundingClientRect();if(flashOK())burst(r.left+r.width/2,r.top+r.height/2,200);
+  let k=0;const iv=setInterval(()=>{k++;if(!CALM){g.classList.toggle('cut1',k===1);g.classList.toggle('cut2',k===2)}if(k>=3){clearInterval(iv);g.classList.remove('on','cut1','cut2');startDesk()}},TICK*1.5)};
+ $('#enter').onclick=go;addEventListener('keydown',e=>{if(g.classList.contains('on')&&e.key==='Enter')go()})}
+function startDesk(){$('#desk').hidden=false;document.body.classList.remove('locked');desk=true;deskT=performance.now();INF=0;
+ $$('[data-t]').forEach(el=>setText(el,'en'));modeLabel();setState('WATCHING');initHero();initCage();$('#cageCv').width=432;$('#cageCv').height=176;$('#cage .cl').title=DEAD[0];
+ $('#chants').innerHTML=WALL.map(i=>`<li>${CHANT[i]}</li>`).join('');
+ const sigEl=$('#sig');forge(sigEl,'ДЕМОН & ПОДМЕНЫШ','ШУМ')}
+function modeLabel(){$('#mode').textContent=CALM?'вспышки: вкл · flashes on':'без вспышек · no flashes'}
+$('#mode').onclick=()=>{CALM=!CALM;store.set('shum-calm',CALM?'1':'0');modeLabel()};
+$('#banish').onclick=()=>{if(banished)return;banished=true;stop();[...wins.children].forEach(w=>close(w,true));toDemon();$('#stSt').textContent='HE\'S BACK';
+ setTimeout(()=>{$('#stSt').textContent='СОПРОТИВЛЕНИЕ';$$('[data-t]').forEach(el=>{if(chance(.6))possess(el)})},12000);
+ setTimeout(()=>{banished=false;toPod();setInf(1);for(let n=0;n<(CALM?1:3);n++)setTimeout(stampRun,n*400)},15500)};
+// the footer wall: original pixel motifs tiled (kept from v3)
+(function wall(){const M={head:['1.......1','11.....11','.1111111.','.1111111.','.11...11.','.1111111.','..1...1..'],eye:['.11111.','1111111','111.111','1111111','.11111.'],
+ heart:['11.11','11111','1.111','.111.','..1..'],star:['..1..','..1..','11111','..1..','..1..'],drop:['.1.','.1.','111','111','.1.'],x:['1...1','.1.1.','..1..','.1.1.','1...1']};
  const c=document.createElement('canvas');c.width=c.height=260;const x=c.getContext('2d');x.fillStyle='#0A0406';x.fillRect(0,0,260,260);
  const spots=[[14,18],[120,10],[200,60],[60,90],[150,120],[20,170],[100,200],[210,180],[170,230],[230,120]];const ks=Object.keys(M);
  spots.forEach(([sx,sy],n)=>{const m=M[ks[n%ks.length]];x.fillStyle=n%3===0?'#2B1219':'#1E0C11';m.forEach((r,y)=>[...r].forEach((v,xx)=>{if(v==='1')x.fillRect(sx+xx*4,sy+y*4,4,4)}))});
- x.fillStyle='#24101a';x.font='700 10px monospace';x.fillText('НЕ ОН',96,70);x.fillText('ШУМ',30,244);
- $('#foot').style.backgroundImage=`url(${c.toDataURL()})`})();
+ x.fillStyle='#24101a';x.font='700 10px monospace';x.fillText('НЕ ОН',96,70);x.fillText('ШУМ',30,244);$('#foot').style.backgroundImage=`url(${c.toDataURL()})`})();
 
-/* ---------- download: copy the commands ---------- */
-$('#copy').onclick=async()=>{const b=$('#copy');let ok=false;try{await navigator.clipboard.writeText($('#cmd').textContent);ok=true}catch(e){const r=document.createRange();r.selectNodeContents($('#cmd'));const s=getSelection();s.removeAllRanges();s.addRange(r)}
- b.textContent=ok?'скопировано':'выделено · ctrl+c';setTimeout(()=>b.textContent='копировать',2200)};
-
-initGate();initHero();
+function afterWarn(calm){CALM=calm;store.set('shum-calm',calm?'1':'0');store.set('shum-warned','1');$('#warn').classList.remove('on');boot(afterBoot)}
+const afterBoot=()=>takeover(gateOn);
+if(store.get('shum-warned'))boot(afterBoot);
+else{$('#warn').classList.add('on');(CALM?$('#wCalm'):$('#wGo')).focus();$('#wGo').onclick=()=>afterWarn(false);$('#wCalm').onclick=()=>afterWarn(true)}
+}
 </script>
 </body>
 </html>
