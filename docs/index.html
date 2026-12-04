@@ -75,7 +75,7 @@ img.px,canvas.px{image-rendering:pixelated;image-rendering:crisp-edges}
    <p class="sub">ПРЕДУПРЕЖДЕНИЕ · this page is a takeover, on purpose</p>
    <ul>
     <li><i>[!!]</i><div><b>Flashing lights and fast glitches</b><span>If you have photosensitive epilepsy or flicker hurts you, pick <b>no flashes</b>. It keeps the page, drops the flicker.</span></div></li>
-    <li><i>[+]</i><div><b>Blood, body horror, occult-looking text</b><span>Pixel blood, a body that comes apart, chants. All made up, none of it is real scripture.</span></div></li>
+    <li><i>[+]</i><div><b>Body horror, occult-looking text</b><span>A body that comes apart, a page that gets eaten, chants.</span></div></li>
     <li><i>[♪]</i><div><b>Sound only when you press play</b><span>Nothing plays on its own.</span></div></li>
     <li><i>[esc]</i><div><b>Esc closes every window</b><span>Even the ones that come back.</span></div></li>
    </ul>
@@ -84,7 +84,7 @@ img.px,canvas.px{image-rendering:pixelated;image-rendering:crisp-edges}
     <button class="btn" id="wCalm">enter · no flashes</button>
     <a class="btn" href="https://github.com/zumdudd/demon">leave · just the code</a>
    </div>
-   <p class="fine">ДЕМОН &amp; ПОДМЕНЫШ by ШУМ · fiction · you can switch modes at the bottom of the page</p>
+   <p class="fine">ДЕМОН &amp; ПОДМЕНЫШ by ШУМ · you can switch modes at the bottom of the page</p>
   </div>
  </div>
 </div>
@@ -432,7 +432,7 @@ $$('#rows button.row').forEach(b=>{const it=LIST[+b.dataset.l][0];b.onclick=()=>
 /* ---------- windows: our own frame. close one, sometimes two come back ---------- */
 const wins=$('#wins');let zTop=1,closes=0,copies=0;const CAP=12;
 function body(it){
- if(it.win==='scene'){const p=PARTS[it.part];return `<img class="px" src="${gif(it.gif)}" alt="${it.nm}"><p><b>${it.nm}</b> <span class="rom">${it.rm}</span><br>${it.d}</p>`+(p?`<p>♪ ${p.t} · ${p.g}</p><div class="acts"><button class="btn hot" data-play="${it.part}">▶ loop</button></div><div class="meter" aria-hidden="true">${'<u></u>'.repeat(20)}</div>`:'')}
+ if(it.win==='scene'){const p=PARTS[it.part];return `<img class="px" src="${gif(it.gif)}" alt="${it.nm}"><p><b>${it.nm}</b> <span class="rom">${it.rm}</span><br>${it.d}</p>`}
  if(it.win==='film')return `<video controls playsinline preload="metadata" poster="assets/video/poster-v2.jpg"><source src="assets/video/showcase-v2.mp4" type="video/mp4"></video><p>87 секунд, одна песня, восемь жанров. Кадры рисует код питомцев, ведёт музыка. Трек демо: питомцы сделаны под живую музыку.</p>`;
  if(it.win==='loop'){const p=PARTS[it.part];return `<img class="px" src="${gif(p.img)}" alt="${p.t}"><p><b>${p.t}</b> <span class="rom">${p.r}</span> · ${p.g}<br>${p.who}. ${p.p}</p><div class="acts"><button class="btn hot" data-play="${it.part}">▶ loop</button></div><div class="meter" aria-hidden="true">${'<u></u>'.repeat(20)}</div>`}
  if(it.win==='readme')return `<p style="margin:0"><b>ПОДМЕНЫ<span class="w">Щ</span></b> <span class="rom">podmenysh · changeling</span><br>Вещь, оставленная вместо настоящей. Чёрная плоть, красный контур, длинные рога, рук нет.</p><ol><li><b>Без плавности.</b> Рывок, пауза, скачок.</li><li><b>Раньше бита.</b> На 30–90 мс раньше кика.</li><li><b>Душа вон.</b> Перед дропом красное покидает тело. На кике взрыв.</li><li><b>Жрёт копию.</b> Подделывает танцы ДЕМОНА и ест его.</li></ol><p><b>ДЕМОН</b> <span class="rom">demon</span><br>Фиолетовый зверь 14×10, один зелёный глаз за визором. Его заменили, ему достаются только тихие песни.</p>`;
@@ -497,7 +497,7 @@ const dst={live:0,flick:false,jerk:false,wave:-1,sway:1};
 bus.on(s=>{dst.jerk=s>.6;dst.wave=(dst.wave+1)%5;dst.sway=-dst.sway});
 async function initCage(){corpse=1}
 function cageTick(){const cv=$('#cageCv');if(!corpse||!cv.offsetParent)return;const x=cv.getContext('2d'),W=cv.width,H=cv.height,K=Math.floor(Math.min(W/DGW,H/DGH)),ox=Math.round((W-DGW*K)/2),oy=H-DGH*K;
- const tgt=cleaning?1:revive>0?Math.min(.6,revive):0;dst.live=Math.round(tgt*5)/5;dst.flick=chance(.03);
+ const tgt=cleaning?.6:revive>0?Math.min(.4,revive):0;dst.live=Math.round(tgt*5)/5;dst.flick=chance(.03);
  x.fillStyle='#2B1C21';x.fillRect(0,0,W,H);x.fillStyle='#4A3C8F';x.fillRect(0,oy+(DGROUND+1)*K,W,2);
  const cs=DEAD[1](dst),occ=new Set(cs.map(([cx,cy])=>cx+','+cy));
  for(const [cx,cy,c] of cs)if((c==='V'||c==='L')&&!occ.has((cx-1)+','+cy)){x.fillStyle=DC.P;x.fillRect(ox+(cx-1)*K,oy+cy*K,K,K)}
