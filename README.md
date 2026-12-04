@@ -1,13 +1,21 @@
 # ДЕМОН · ПОДМЕНЫШ
 
-Two pixel creatures that live on a Linux desktop and **listen to your music**.
+Two pixel **pets** that live on your Linux desktop. They sit on your screen, keep you company while you work, and **listen to your music**.
 
-- **ДЕМОН** (*demon*) studies every song and dances to it. A witness: the song is the main character, he is the one who feels it.
-- **ПОДМЕНЫШ** (*changeling*) is the thing that takes his place: a dark red copy that moves like Death Grips sounds. No smooth motion, only snaps, holds and cuts. It wears his shape, fakes his dances, and sometimes eats the fake.
+- **ДЕМОН** (*demon*) is the first pet. He studies every song and dances to it. A witness: the song is the main character, he is the one who feels it.
+- **ПОДМЕНЫШ** (*changeling*) is the thing that took his place: a dark red copy that moves like Death Grips sounds. No smooth motion, only snaps, holds and cuts. It wears his shape, fakes his dances, and sometimes eats the fake.
 
-They hear songs live (`cava` on PipeWire), map them after one play (sections, drops, mood), and react: hype arcs that detonate on the drop, a cute mask on cute-but-dark songs, a forgery mode for nightcore edits, hunts, rituals, and a terminal dock that watches your prompt.
+## What they do
+- **Live on your desktop:** their own small window, on top while you play games, and no messages from them while a game or fullscreen app is up.
+- **Hear your music:** live through `cava` on PipeWire. They map each song after one play (sections, drops, mood) and react: hype arcs that detonate on the drop, a cute mask on cute-but-dark songs, a forgery mode for nightcore edits, hunts, rituals.
+- **Coming in the next code drop** (running on ШУМ's PC, not in this repo yet):
+  - **Drag them** anywhere; they walk home on the next song.
+  - **Right-click:** once for the menu, twice to pin, three times for **ЛОВЕЦ ДУШ** (soul catcher): a hook tears the pet apart and its shadow stands over the pieces. Four endings. Body horror.
+  - **МОРЕ:** with no music on, ПОДМЕНЫШ keeps moving to a song only it hears.
+  - **ИЗГОЙ / КАНТРИ:** outlaw and country costumes for dark country and country songs (by Last.fm tags, or mark a song yourself).
+- **Terminal dock (optional):** a strip that watches your prompt. It hooks into your terminal, so skip it unless you want that.
 
-**▶ [PV, and play with the genres](https://zumdudd.github.io/demon/)** · 87 s, one song, eight genres, every frame from the real code. The track is a demo: the pets are made for live music.
+**▶ [The page: PV and all 20 scenes](https://zumdudd.github.io/demon/)** · flashing-light warning on entry, no-flash mode inside. The PV is 87 s, one song, eight genres, every frame from the real code. The track is a demo: the pets are made for live music.
 
 <p align="center">
   <img src="media/gifs/hero-demon.gif" alt="ДЕМОН dancing" height="160">
@@ -28,7 +36,7 @@ All 20 scenes are in `media/gifs/`. They are rendered by `tools/showcase-render-
 - **Music** (`media/track/`): ШУМ × Claude, synthesized from scratch in Python (`tools/showcase-track-v3.py`), no samples.
 
 ## Runs on
-Linux Mint (Cinnamon, X11), Python 3 + GTK3 + cairo, PipeWire + `cava`. Built for one PC; expect to adapt paths.
+Arch + GNOME (Wayland; the pet window runs under XWayland). First built on Linux Mint (Cinnamon, X11). Python 3 + GTK3 + cairo, PipeWire + `cava`. Built for one PC; expect to adapt paths.
 Map of the code: `lib/zarya/INDEX.md` · history: `CHANGELOG.md` · structure: `MODULES.md`.
 
 ## License
